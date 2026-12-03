@@ -117,7 +117,7 @@ export function Capabilities() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 grid-surface-light opacity-70 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000,transparent_72%)] dark:opacity-25" />
-        <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-cyan-300/20 blur-[120px]" />
+        <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-stone-300/20 blur-[120px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -145,12 +145,12 @@ export function Capabilities() {
               key={studio.name}
               as="article"
               delay={index * 120}
-              className="group card-hover relative flex flex-col overflow-hidden rounded-[1.75rem] border border-cyan-950/10 bg-white/95 p-2 shadow-[0_36px_70px_-60px_rgba(8,51,68,0.85)] hover:border-cyan-600/35 hover:shadow-glow-soft dark:border-cyan-300/15 dark:bg-ink-950/90"
+              className="group card-hover relative flex flex-col overflow-hidden rounded-[1.75rem] border border-stone-950/10 bg-white/95 p-2 shadow-[0_36px_70px_-60px_rgba(8,51,68,0.85)] hover:border-stone-600/35 hover:shadow-glow-soft dark:border-stone-300/15 dark:bg-ink-950/90"
             >
-              <div className="relative overflow-hidden rounded-[1.4rem] border border-cyan-950/[0.06] bg-gradient-to-br from-cyan-50/90 via-white to-cyan-50/30 px-5 pt-5 dark:border-cyan-300/10 dark:from-ink-800/80 dark:via-ink-900 dark:to-ink-950">
-                <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-primary-800/75 dark:text-cyan-300/80">
+              <div className="relative overflow-hidden rounded-[1.4rem] border border-stone-950/[0.06] bg-gradient-to-br from-stone-50/90 via-white to-stone-50/30 px-5 pt-5 dark:border-stone-300/10 dark:from-ink-800/80 dark:via-ink-900 dark:to-ink-950">
+                <div className="flex items-center justify-between font-mono text-[0.6rem] uppercase tracking-[0.18em] text-stone-800/75 dark:text-stone-300/80">
                   <span>{studio.tagline}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-500/75 transition-transform duration-500 group-hover:scale-150" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-stone-500/75 transition-transform duration-500 group-hover:scale-150" />
                 </div>
                 <div className="mt-2">
                   {index === 0 ? <WetLabStudioVisual /> : <DryLabStudioVisual />}
@@ -159,7 +159,7 @@ export function Capabilities() {
 
               <div className="flex flex-1 flex-col px-5 pb-7 pt-7 sm:px-7">
                 <div className="flex items-center gap-3.5">
-                  <span className="icon-tile-light h-11 w-11 transition-colors duration-500 group-hover:border-cyan-600/40 group-hover:bg-cyan-50">
+                  <span className="icon-tile-light h-11 w-11 transition-colors duration-500 group-hover:border-stone-600/40 group-hover:bg-stone-50">
                     <studio.icon className="h-5 w-5" />
                   </span>
                   <h3 className="text-xl font-semibold tracking-tight text-secondary-950 dark:text-white">
@@ -177,7 +177,7 @@ export function Capabilities() {
                       key={point}
                       className="flex items-start gap-3 text-[0.9rem] leading-6 text-secondary-700 dark:text-slate-200"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-cyan-50 text-primary-700 ring-1 ring-inset ring-cyan-600/15 dark:bg-cyan-400/10 dark:text-cyan-300 dark:ring-cyan-400/25">
+                      <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-stone-50 text-stone-700 ring-1 ring-inset ring-stone-600/15 dark:bg-stone-400/10 dark:text-stone-300 dark:ring-stone-400/25">
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
                       {point}
@@ -197,7 +197,7 @@ export function Capabilities() {
                   <div className="hairline-light h-px w-full opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
                   <Link
                     href="/services"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary-800 transition-colors hover:text-primary-600 dark:text-cyan-300 dark:hover:text-cyan-200"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-stone-800 transition-colors hover:text-stone-600 dark:text-stone-300 dark:hover:text-stone-200"
                   >
                     See all service verticals
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />

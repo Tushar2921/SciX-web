@@ -31,7 +31,7 @@ const advantages = [
     badge: 'Research integrity',
     title: 'Evidence-led interpretation',
     description:
-      'We adhere strictly to research ethics — honest statistics, grounded biological interpretation, and zero selective reporting.',
+      'We adhere strictly to research ethics , honest statistics, grounded biological interpretation, and zero selective reporting.',
   },
   {
     icon: Layers,
@@ -92,7 +92,7 @@ export function Advantages() {
           <Reveal delay={100}>
             <p className="max-w-xl leading-7 text-secondary-600 lg:pb-1 dark:text-slate-300">
               Built around the realities of laboratory benchwork, computational scrutiny, and peer
-              review — without unnecessary friction.
+              review , without unnecessary friction.
             </p>
           </Reveal>
         </div>
@@ -104,7 +104,7 @@ export function Advantages() {
               key={advantage.title}
               as="article"
               delay={index * 80}
-              className="group card-hover relative overflow-hidden rounded-2xl border border-secondary-200 bg-secondary-50/45 p-7 hover:border-cyan-600/35 hover:bg-white hover:shadow-glow-soft dark:border-white/10 dark:bg-ink-900/75 dark:hover:border-cyan-400/35"
+              className="group card-hover relative overflow-hidden rounded-2xl border border-secondary-200 bg-secondary-50/45 p-7 hover:border-stone-600/35 hover:bg-white hover:shadow-glow-soft dark:border-white/10 dark:bg-ink-900/75 dark:hover:border-stone-400/35"
             >
               <div className="flex items-center justify-between gap-4">
                 <span className="icon-tile-light h-11 w-11 transition-transform duration-500 group-hover:-translate-y-0.5">
@@ -125,10 +125,10 @@ export function Advantages() {
 
         {/* Non-numbered End-to-End Engagement Lifecycle */}
         <Reveal delay={120} className="mt-20">
-          <div className="relative overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-ink-950 px-6 py-14 text-white sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[2rem] border border-stone-300/15 bg-ink-950 px-6 py-14 text-white sm:px-12 sm:py-16">
             <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
               <div className="absolute inset-0 grid-surface opacity-30" />
-              <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-[100px]" />
+              <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-stone-500/15 blur-[100px]" />
             </div>
 
             <div className="relative max-w-2xl">
@@ -158,18 +158,18 @@ export function Advantages() {
                 {engagementPhases.map((item) => (
                   <div
                     key={item.title}
-                    className="group relative flex flex-col rounded-2xl border border-white/10 bg-ink-900/75 p-5 transition-all duration-300 hover:border-cyan-300/40 hover:bg-ink-900"
+                    className="group relative flex flex-col rounded-2xl border border-white/10 bg-ink-900/75 p-5 transition-all duration-300 hover:border-stone-300/40 hover:bg-ink-900"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="icon-tile h-9 w-9">
-                        <item.icon className="h-4 w-4 text-cyan-300" />
+                        <item.icon className="h-4 w-4 text-stone-300" />
                       </span>
-                      <CheckCircle2 className="h-4 w-4 text-cyan-400/50 transition-colors group-hover:text-cyan-300" />
+                      <CheckCircle2 className="h-4 w-4 text-stone-400/50 transition-colors group-hover:text-stone-300" />
                     </div>
-                    <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-cyan-300/80">
+                    <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-stone-300/80">
                       {item.phase}
                     </p>
-                    <h3 className="mt-1.5 text-lg font-semibold text-white transition-colors group-hover:text-cyan-200">
+                    <h3 className="mt-1.5 text-lg font-semibold text-white transition-colors group-hover:text-stone-200">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-xs leading-5 text-slate-400">{item.description}</p>
