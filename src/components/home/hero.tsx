@@ -25,7 +25,6 @@ export function Hero() {
           <Reveal delay={150}><p className="mt-7 max-w-xl text-base leading-8 text-[#e0dfd7] sm:text-lg">Good research needs more than a single service. SciX brings study design, molecular work, bioinformatics and scientific communication together, so every step has a clear purpose.</p></Reveal>
           <Reveal delay={220}><div className="mt-9 flex flex-wrap gap-3">
             <Link href="/book-demo"><Button size="xl" className="rounded-full bg-[#ded9c5] px-7 text-[#252922] hover:bg-[#ece7d4]">Book a consultation <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
-            <Link href="/book-demo"><Button size="xl" variant="outline" className="rounded-full border-white/30 bg-transparent px-7 text-white hover:bg-white/10">Book a demo</Button></Link>
           </div></Reveal>
           <Reveal delay={280}><div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/15 pt-6 text-sm text-[#d0d2c8]">
             <span className="flex items-center gap-2"><FlaskConical className="h-4 w-4 text-[#c9c4aa]"/> Molecular &amp; diagnostic research</span>

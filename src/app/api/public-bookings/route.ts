@@ -27,46 +27,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { serviceType, date, timeSlot, duration, notes, turnstileToken, contactName, contactEmail } = validation.data
-
-    // Verify Turnstile token
-    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
-    if (turnstileSecret) {
-      if (!turnstileToken) {
-        return NextResponse.json({ error: 'Please complete the verification.' }, { status: 400 })
-      }
-      const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ secret: turnstileSecret, response: turnstileToken }),
-      })
-      const verifyData = await verifyRes.json()
-      if (!verifyData.success) {
-        return NextResponse.json({ error: 'Verification failed. Please try again.' }, { status: 400 })
-      }
-    }
-
-    // Check if time slot is available
-    const bookingDate = new Date(date)
-    const existingBookings = await prisma.booking.count({
-      where: {
-        date: {
-          gte: new Date(bookingDate.setHours(0, 0, 0, 0)),
-          lt: new Date(bookingDate.setHours(23, 59, 59, 999)),
-        },
-        timeSlot,
-        status: { in: ['PENDING', 'CONFIRMED'] },
-      },
-    })
-
-    const timeSlotConfig = await prisma.timeSlot.findUnique({
-      where: { date: new Date(date) },
-    })
-
-    const capacity = timeSlotConfig?.capacity || 1
-    if (existingBookings >= capacity) {
-      return NextResponse.json({ error: 'This time slot is no longer available' }, { status: 409 })
-    }
+    const { serviceType, date, notes, contactName, contactEmail } = validation.data
+    const timeSlot = 'To be arranged'
+    const duration = 60
+    const bookingDate = new Date(`${date}T12:00:00.000Z`)
 
     // Public bookings are stored under a shared system user; contact details live on the booking.
     let publicUser = await prisma.user.findUnique({
@@ -88,7 +52,7 @@ export async function POST(request: NextRequest) {
       data: {
         userId: publicUser.id,
         serviceType,
-        date: new Date(date),
+        date: bookingDate,
         timeSlot,
         duration,
         notes,
@@ -105,6 +69,7 @@ export async function POST(request: NextRequest) {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
+      timeZone: 'UTC',
     })
 
     const adminEmail = bookingNotificationEmail({

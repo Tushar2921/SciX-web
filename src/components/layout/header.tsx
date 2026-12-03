@@ -26,8 +26,8 @@ export function Header() {
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
-            <Link href="/" className="flex items-center gap-2.5" aria-label="SciX Solutions Home">
-              <div className="h-10 w-10 overflow-hidden rounded-lg">
+            <Link href="/" className="flex items-center gap-3" aria-label="SciX Solutions Home">
+              <div className="h-12 w-12 overflow-hidden rounded-xl border border-secondary-200 bg-white p-1 dark:border-white/15">
                 <Image
                   src="/scix-solutions-logo.png"
                   alt=""
@@ -37,7 +37,7 @@ export function Header() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <span className="font-semibold text-base text-secondary-900 sm:text-lg dark:text-white">
+              <span className="font-semibold text-base tracking-tight text-secondary-900 sm:text-lg dark:text-white">
                 SciX Solutions
               </span>
             </Link>
@@ -63,7 +63,6 @@ export function Header() {
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <div className="hidden md:flex md:items-center md:gap-2.5">
-              <Link href="/book-demo"><Button variant="outline" size="sm">Book a demo</Button></Link>
               <Link href="/book-demo"><Button size="sm" className="bg-stone-700 hover:bg-stone-600">Book consultation</Button></Link>
             </div>
 
@@ -102,7 +101,6 @@ export function Header() {
               ))}
               <div className="flex flex-col gap-3 border-t border-secondary-200 pt-4 dark:border-white/10">
                 <>
-                  <Link href="/book-demo" onClick={() => setMobileMenuOpen(false)}><Button variant="outline" className="w-full justify-center">Book a demo</Button></Link>
                   <Link href="/book-demo" onClick={() => setMobileMenuOpen(false)}><Button className="w-full justify-center bg-stone-700 hover:bg-stone-600">Book consultation</Button></Link>
                 </>
               </div>

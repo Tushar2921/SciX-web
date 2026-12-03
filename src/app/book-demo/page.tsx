@@ -1,200 +1,54 @@
-'use client'
-
-import { useSession } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { Calendar, Clock, ArrowRight, CheckCircle, Shield, Mail, User, Lock } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { BookingModal } from '@/components/booking/booking-modal'
 import { PublicBookingForm } from '@/components/booking/public-booking-form'
-import toast from 'react-hot-toast'
+import { ArrowDown, ArrowUpRight, BookOpenCheck, Dna, FlaskConical, Microscope } from 'lucide-react'
+
+const focusAreas = [
+  { icon: FlaskConical, name: 'Study design & molecular research', detail: 'Plan a study, assay, or diagnostic workflow' },
+  { icon: Dna, name: 'Sequencing & bioinformatics', detail: 'Make sense of NGS and biological data' },
+  { icon: BookOpenCheck, name: 'Writing & academic support', detail: 'Shape findings into a clear scientific story' },
+]
 
 export default function BookDemoPage() {
-  const { data: session, status } = useSession()
-  const router = useRouter()
-  const [modalOpen, setModalOpen] = useState(false)
-
-  useEffect(() => {
-    // Don't redirect - allow both authenticated and unauthenticated users
-  }, [])
-
-  if (status === 'loading') {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-primary-500 border-t-transparent" />
+  return <main className="consult-page min-h-screen bg-[#f4f1e8] text-[#292d27]">
+    <section className="consult-intro relative isolate overflow-hidden bg-[#272d28] text-[#f4f1e8]">
+      <div aria-hidden className="consult-molecule pointer-events-none absolute inset-0">
+        <svg viewBox="0 0 900 460" className="absolute -right-32 top-4 h-[470px] w-[900px] max-w-none opacity-35" fill="none">
+          <path d="M340 25C610 85 610 150 340 220s-270 135 0 215M560 25C290 85 290 150 560 220s270 135 0 215" stroke="#d7d2bd" strokeOpacity=".62" strokeWidth="2" />
+          {[70, 140, 210, 280, 350, 420].map((y, i) => <path key={y} d={`M${390 + (i % 2) * 14} ${y}h120`} stroke="#d7d2bd" strokeOpacity=".35" strokeWidth="1.5" />)}
+          {[55, 125, 195, 265, 335, 405].map((y, i) => <circle key={y} cx={i % 2 ? 540 : 360} cy={y} r="4" fill="#d7d2bd" />)}
+          <circle cx="450" cy="230" r="185" stroke="#d7d2bd" strokeOpacity=".16" />
+        </svg>
       </div>
-    )
-  }
-
-  const serviceDescriptions = [
-    {
-      id: 'EXPERIMENTAL_DESIGN',
-      title: 'Experimental Design & Protocol Setup',
-      description: 'Rigorous biological hypotheses, positive/negative controls, and assay formulation.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'MOLECULAR_BIOLOGY',
-      title: 'Molecular Biology & Genetics Assays',
-      description: 'Biomolecule isolation, PCR/qPCR profiling, genotyping, primer design.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'SEQUENCING_ANALYSIS',
-      title: 'Sequencing Coordination & Analysis',
-      description: 'NGS data downstream analysis, RNA-Seq, Whole-Exome, targeted sequencing.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'BIOINFORMATICS',
-      title: 'Bioinformatics & Pipelines',
-      description: 'Quality control, read alignment, DGE, variant annotation, pathway enrichment.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'ACADEMIC_RESEARCH',
-      title: 'Academic Research & Dissertation Support',
-      description: 'Study conceptualization, literature mapping, thesis drafting, mock viva defense.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'SCIENTIFIC_WRITING',
-      title: 'Scientific Writing & Publication',
-      description: 'Manuscript authoring, systematic reviews, meta-analyses, reviewer responses.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'DIAGNOSTIC_OPTIMIZATION',
-      title: 'Diagnostic Assay Optimization',
-      description: 'Validation protocols, sensitivity/specificity testing, SOPs, pipeline automation.',
-      icon: CheckCircle,
-    },
-    {
-      id: 'GRANT_STRUCTURING',
-      title: 'Grant Technical Structuring',
-      description: 'Non-dilutive grant drafting, milestone planning, commercialization, regulatory filings.',
-      icon: CheckCircle,
-    },
-  ]
-
-  return (
-    <div className="min-h-screen">
-      <section className="relative overflow-hidden bg-ink-950 pb-20 pt-32 text-white">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 grid-surface opacity-55 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000,transparent_75%)]" />
-          <div className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-cyan-500/15 blur-[120px]" />
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-16 pt-32 sm:px-8 sm:pb-20 lg:grid-cols-[1fr_.8fr] lg:items-end">
+        <div className="max-w-2xl">
+          <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-[#d2cdb8]"><span className="h-px w-8 bg-[#c7c1aa]"/> Start with a conversation</p>
+          <h1 className="mt-6 font-serif text-5xl font-normal leading-[1.02] tracking-[-.035em] sm:text-7xl">Bring us the research question.<br/><span className="text-[#d5cfba]">We’ll help find the next step.</span></h1>
+          <p className="mt-6 max-w-xl text-base leading-7 text-[#d0d1c8] sm:text-lg">Tell us what you’re working on and where you need support. Our team will review the details and follow up to arrange a consultation.</p>
+          <a href="#consultation-form" className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-[#e2ddca] transition-colors hover:text-white">Share your project <ArrowDown className="h-4 w-4"/></a>
         </div>
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="section-label-dark">Virtual Scientific Discovery</p>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Book a <span className="text-gradient-cyan">Consultation</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            Schedule a confidential virtual session with our wet-lab, bioinformatics, and
-            publishing consultants. Mutual NDA available upon request.
-          </p>
+        <div className="consult-intro-note relative border-l border-white/20 pl-6 lg:justify-self-end lg:max-w-sm">
+          <Microscope className="h-5 w-5 text-[#d2cdb8]"/>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[.17em] text-[#c4c0ae]">One connected research partner</p>
+          <p className="mt-2 font-serif text-2xl leading-snug text-[#f1efe8]">From a first study plan to results you can confidently communicate.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-            {serviceDescriptions.map((service) => (
-              <Card key={service.id} className="border-secondary-200 hover:border-primary-300 hover:shadow-lg transition-all duration-300 cursor-pointer"
-                onClick={() => setModalOpen(true)}>
-                <CardHeader>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 mb-4">
-                    <service.icon className="h-6 w-6" />
-                  </div>
-                  <CardTitle className="text-lg">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-secondary-600">{service.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+    <section id="consultation-form" className="consult-body relative overflow-hidden py-16 sm:py-24">
+      <div aria-hidden className="consult-orbit consult-orbit-one"/><div aria-hidden className="consult-orbit consult-orbit-two"/>
+      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
+        <aside className="consult-aside lg:sticky lg:top-28 lg:self-start">
+          <p className="text-xs font-semibold uppercase tracking-[.18em] text-[#777764]">Your consultation</p>
+          <h2 className="mt-4 max-w-md font-serif text-4xl font-normal leading-tight tracking-tight text-[#292d27]">A useful first conversation starts with context.</h2>
+          <p className="mt-4 max-w-md text-sm leading-7 text-[#65675e]">Let us know your goals, current stage, and the kind of support you’re looking for. We’ll get back to you to confirm your preferred date and coordinate a time directly.</p>
+          <div className="mt-9 border-t border-[#d9d4c6]">{focusAreas.map((item, index) => <div key={item.name} className="consult-focus group flex gap-4 border-b border-[#d9d4c6] py-5 transition-all duration-300 hover:translate-x-1"><span className="consult-focus-icon mt-0.5 flex h-10 w-10 flex-none items-center justify-center rounded-full border border-[#d1cbb9] bg-[#ece8dc] text-[#646756] transition-all duration-300 group-hover:border-[#777764] group-hover:bg-[#363c34] group-hover:text-[#f3f0e7]"><item.icon className="h-4 w-4"/></span><div><p className="font-medium text-[#30342e]">{item.name}</p><p className="mt-1 text-sm leading-5 text-[#707168]">{item.detail}</p></div><ArrowUpRight className="ml-auto mt-1 h-4 w-4 flex-none text-[#9a9988] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"/></div>)}</div>
+          <div className="mt-7 flex items-start gap-3 text-sm leading-6 text-[#65675e]"><span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#e5e1d5] text-[#606653]"><span className="h-1.5 w-1.5 rounded-full bg-current"/></span><p>Choose a preferred date. We’ll contact you to arrange a convenient time.</p></div>
+        </aside>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card>
-              <CardHeader>
-                <Calendar className="h-10 w-10 text-primary-600 mb-2" />
-                <CardTitle>Flexible Scheduling</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-secondary-600">Book consultations up to 60 days in advance. Available weekdays 9 AM - 5 PM with 24-hour notice.</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Shield className="h-10 w-10 text-primary-600 mb-2" />
-                <CardTitle>Strict Confidentiality</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-secondary-600">Mutual NDA available before any data review. All communications encrypted and secure.</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <Mail className="h-10 w-10 text-primary-600 mb-2" />
-                <CardTitle>Automated Confirmation</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-secondary-600">Instant email confirmations to you and our team. Calendar invites and reminders included.</p>
-              </CardContent>
-            </Card>
-          </div>
+        <div className="consult-form-panel relative rounded-[1.75rem] border border-[#e1dccf] bg-[#fffdf8] p-6 shadow-[0_32px_80px_-54px_rgba(36,43,35,.32)] transition-shadow duration-500 hover:shadow-[0_38px_90px_-52px_rgba(36,43,35,.4)] sm:p-9 lg:p-11">
+          <div className="mb-8 flex items-start justify-between gap-5 border-b border-[#e6e0d2] pb-6"><div><p className="text-xs font-semibold uppercase tracking-[.17em] text-[#7a7969]">Consultation request</p><h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#292d27]">Tell us about your work</h2></div><span className="hidden h-12 w-12 items-center justify-center rounded-full bg-[#efecdf] text-[#666957] sm:flex"><FlaskConical className="h-5 w-5"/></span></div>
+          <PublicBookingForm />
         </div>
-      </section>
-
-      <section className="py-20 bg-secondary-50">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-secondary-900 mb-2">{session ? 'Book Your Consultation' : 'Request a Consultation'}</h2>
-            <p className="text-secondary-600">
-              {session
-                ? 'Select your service, date, and preferred time slot to book instantly.'
-                : 'Fill out the form below and our team will confirm your booking via email.'}
-            </p>
-          </div>
-
-          <Card className="border-secondary-200">
-            <CardHeader>
-              <CardTitle>Booking Form</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {session ? (
-                <>
-                  <Button
-                    onClick={() => setModalOpen(true)}
-                    size="lg"
-                    className="w-full"
-                  >
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Open Booking Calendar
-                  </Button>
-                  <p className="text-center text-sm text-secondary-500 mt-2">
-                    Book instantly with real-time availability
-                  </p>
-                </>
-              ) : (
-                <PublicBookingForm
-                  onSuccess={() => toast.success('Booking request submitted! Our team will confirm via email.')}
-                />
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      <BookingModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onSuccess={() => setModalOpen(false)}
-      />
-    </div>
-  )
+      </div>
+    </section>
+  </main>
 }

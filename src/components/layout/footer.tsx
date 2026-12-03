@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Mail, MapPin, Phone, Linkedin, Twitter, Github } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -21,18 +21,17 @@ export function Footer() {
       { label: 'Our Talents', href: '/#talents' },
       { label: 'Current Partners', href: '/#partners' },
       { label: 'Research Process', href: '/#process' },
-      { label: 'Client Portal', href: '/portal' },
       { label: 'Book a Consultation', href: '/book-demo' },
     ],
   }
 
   return (
-    <footer className="border-t border-cyan-400/15 bg-ink-950 text-slate-300">
+    <footer className="border-t border-[#ded9cd] bg-[#292e29] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-6">
           <div className="lg:col-span-2">
-            <Link href="/" className="mb-6 flex items-center gap-2.5" aria-label="SciX Solutions Home">
-              <div className="h-12 w-12 overflow-hidden rounded-lg">
+            <Link href="/" className="mb-6 flex w-fit items-center gap-3 rounded-xl border border-white/10 bg-white/[.04] px-3 py-2" aria-label="SciX Solutions Home">
+              <div className="h-16 w-16 overflow-hidden rounded-lg bg-white">
                 <Image
                   src="/scix-solutions-logo.png"
                   alt=""
@@ -41,44 +40,15 @@ export function Footer() {
                   className="h-full w-full object-contain"
                 />
               </div>
-              <span className="text-xl font-semibold text-white">SciX Solutions</span>
+              <span className="text-xl font-semibold tracking-tight text-white">SciX Solutions</span>
             </Link>
             <p className="mb-4 max-w-xs text-sm leading-6 text-slate-400">
-              Where Science Meets Clarity — Integrated Wet-to-Dry Lab Research &amp; Scientific
+              Where Science Meets Clarity. Integrated wet lab, bioinformatics, and scientific
               Publishing
             </p>
-            <p className="mb-6 font-mono text-xs uppercase tracking-[0.18em] text-cyan-300/80">
+            <p className="mb-6 text-xs uppercase tracking-[0.18em] text-[#d3cfbf]">
               Precision EveryTime
             </p>
-            <div className="flex gap-4">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-cyan-300"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-cyan-300"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 transition-colors hover:text-cyan-300"
-                aria-label="GitHub"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           <div>
@@ -108,7 +78,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 font-semibold text-white">SciX Platform</h3>
+            <h3 className="mb-4 font-semibold text-white">Company</h3>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
@@ -124,20 +94,14 @@ export function Footer() {
             <h3 className="mb-4 font-semibold text-white">Contact</h3>
             <address className="space-y-3 text-sm not-italic text-slate-400">
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-5 w-5 flex-shrink-0 text-cyan-400" />
+                <Mail className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#d3cfbf]" />
                 <a href="mailto:scixsolutions@gmail.com" className="transition-colors hover:text-white">
                   scixsolutions@gmail.com
                 </a>
               </div>
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-cyan-400" />
+                <MapPin className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#d3cfbf]" />
                 <span>Virtual Consultations Worldwide</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-5 w-5 flex-shrink-0 text-cyan-400" />
-                <Link href="/book-demo" className="transition-colors hover:text-white">
-                  Schedule a Virtual Meeting
-                </Link>
               </div>
             </address>
           </div>

@@ -291,6 +291,175 @@
     mix-blend-mode: soft-light;
   }
 
+  .consult-molecule svg {
+    animation: molecule-drift 24s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+
+  .consult-orbit {
+    position: absolute;
+    right: -9rem;
+    width: 27rem;
+    height: 27rem;
+    border: 1px solid rgba(116, 116, 96, 0.12);
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  .consult-orbit::before,
+  .consult-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 2.5rem;
+    border: 1px solid rgba(116, 116, 96, 0.1);
+    border-radius: inherit;
+  }
+
+  .consult-orbit::after {
+    inset: 5rem;
+  }
+
+  .consult-orbit-one {
+    top: 2rem;
+    animation: orbit-drift 30s linear infinite;
+  }
+
+  .consult-orbit-two {
+    bottom: -13rem;
+    left: -17rem;
+    right: auto;
+    animation: orbit-drift 42s linear infinite reverse;
+  }
+
+  .consult-form label {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: #3c4039;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .consult-input-wrap {
+    position: relative;
+  }
+
+  .consult-input-wrap > svg {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 0.95rem;
+    width: 1rem;
+    height: 1rem;
+    color: #898875;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .consult-input-wrap input {
+    padding-left: 2.65rem;
+    border-color: #ded9cd;
+    background: #fffefa;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .consult-input-wrap input:focus {
+    border-color: #84836e;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(132, 131, 110, 0.13);
+  }
+
+  .consult-form textarea,
+  .consult-form [role="combobox"] {
+    border-color: #ded9cd;
+    background: #fffefa;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .consult-form textarea:focus,
+  .consult-form [role="combobox"]:focus-visible {
+    border-color: #84836e;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(132, 131, 110, 0.13);
+  }
+
+  .dark .consult-page {
+    background: #202420;
+    color: #ece9df;
+  }
+
+  .dark .consult-body {
+    background: #202420;
+  }
+
+  .dark .consult-form-panel {
+    border-color: #45483f;
+    background: #2b302b;
+  }
+
+  .dark .consult-aside h2,
+  .dark .consult-form-panel h2,
+  .dark .consult-focus p:first-child {
+    color: #eeeae0;
+  }
+
+  .dark .consult-aside > p,
+  .dark .consult-aside > div:last-child,
+  .dark .consult-aside > p + h2 + p,
+  .dark .consult-focus p + p,
+  .dark .consult-form-panel form > div:last-child p {
+    color: #c3c3b9;
+  }
+
+  .dark .consult-focus,
+  .dark .consult-form-panel .border-b,
+  .dark .consult-form-panel .border-t {
+    border-color: #45483f;
+  }
+
+  .dark .consult-focus-icon {
+    border-color: #55584d;
+    background: #363b34;
+    color: #d2cdb8;
+  }
+
+  .dark .consult-form label {
+    color: #e4e1d7;
+  }
+
+  .dark .consult-input-wrap input,
+  .dark .consult-form textarea,
+  .dark .consult-form [role="combobox"] {
+    border-color: #55584d;
+    background: #242924;
+    color: #f0eee7;
+  }
+
+  .dark .consult-input-wrap input::placeholder,
+  .dark .consult-form textarea::placeholder {
+    color: #a7a99f;
+  }
+
+  .dark .consult-input-wrap input:focus,
+  .dark .consult-form textarea:focus,
+  .dark .consult-form [role="combobox"]:focus-visible {
+    border-color: #aaa58f;
+    background: #202520;
+    box-shadow: 0 0 0 3px rgba(170, 165, 143, 0.16);
+  }
+
+  .dark .consult-orbit {
+    border-color: rgba(211, 207, 191, 0.08);
+  }
+
+  @keyframes molecule-drift {
+    from { transform: translate3d(1.5rem, -0.5rem, 0) rotate(-2deg); }
+    to { transform: translate3d(-1.5rem, 0.75rem, 0) rotate(2deg); }
+  }
+
+  @keyframes orbit-drift {
+    to { transform: rotate(360deg); }
+  }
+
 }
 
 /* Scrollbar */

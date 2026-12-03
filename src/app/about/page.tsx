@@ -59,7 +59,7 @@ export default function AboutPage() {
             <span className="text-gradient-cyan">clarity &amp; rigor.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-            Integrated wet-to-dry lab research, bioinformatics, and scientific publishing — built
+            Integrated wet-to-dry lab research, bioinformatics, and scientific publishing , built
             around careful execution, institutional collaboration, and Precision EveryTime.
           </p>
         </div>

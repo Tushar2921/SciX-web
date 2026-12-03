@@ -118,10 +118,10 @@ export function bookingConfirmationEmail({
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Date</td>
                   <td style="padding: 8px 0; color: #1e293b;">${date}</td>
                 </tr>
-                <tr>
+                ${timeSlot && timeSlot !== 'To be arranged' ? `<tr>
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Time</td>
                   <td style="padding: 8px 0; color: #1e293b;">${timeSlot}</td>
-                </tr>
+                </tr>` : ''}
                 <tr>
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Booking ID</td>
                   <td style="padding: 8px 0; color: #1e293b; font-family: monospace;">${bookingId}</td>
@@ -205,10 +205,10 @@ export function bookingNotificationEmail({
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Date</td>
                   <td style="padding: 8px 0; color: #1e293b;">${date}</td>
                 </tr>
-                <tr>
+                ${timeSlot && timeSlot !== 'To be arranged' ? `<tr>
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Time</td>
                   <td style="padding: 8px 0; color: #1e293b;">${timeSlot}</td>
-                </tr>
+                </tr>` : ''}
                 <tr>
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Booking ID</td>
                   <td style="padding: 8px 0; color: #1e293b; font-family: monospace;">${bookingId}</td>

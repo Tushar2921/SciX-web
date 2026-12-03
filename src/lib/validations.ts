@@ -18,7 +18,10 @@ export const bookingSchema = z.object({
   turnstileToken: z.string().optional(),
 })
 
-export const publicBookingSchema = bookingSchema.extend({
+export const publicBookingSchema = z.object({
+  serviceType: bookingSchema.shape.serviceType,
+  date: z.string().min(1, 'Please choose a date'),
+  notes: z.string().trim().min(10, 'Please share at least a few details about your project').max(2000),
   contactName: z.string().min(2, 'Please enter your name').max(100),
   contactEmail: z.string().email('Please enter a valid email address').max(254),
 })

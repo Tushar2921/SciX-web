@@ -63,7 +63,7 @@ export default function ContactPage() {
       <section className="relative overflow-hidden bg-ink-950 pb-20 pt-32 text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 grid-surface opacity-55 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000,transparent_75%)]" />
-          <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-cyan-500/15 blur-[120px]" />
+          <div className="absolute -right-24 top-0 h-80 w-80 rounded-full bg-stone-400/10 blur-[120px]" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="section-label-dark">Direct Scientific Support</p>
@@ -108,10 +108,10 @@ export default function ContactPage() {
                   </Card>
                 ))}
 
-                <Card className="border-primary-200 bg-primary-50">
+                <Card className="contact-response-card border-[#ddd8ca] bg-[#f4f1e8] dark:border-[#45483f] dark:bg-[#2b302b]">
                   <CardContent className="pt-6">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 flex-shrink-0">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8e4d8] text-[#686957] flex-shrink-0 dark:bg-[#383d36] dark:text-[#d3cfbf]">
                         <Clock className="h-6 w-6" />
                       </div>
                       <div>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     default: 'SciX Solutions | Precision EveryTime',
     template: '%s | SciX Solutions',
   },
-  description: 'Where Science Meets Clarity — Integrated Wet-to-Dry Lab Research & Scientific Publishing. Complete end-to-end solutions from benchtop molecular biology to peer-reviewed publication.',
+  description: 'Where Science Meets Clarity , Integrated Wet-to-Dry Lab Research & Scientific Publishing. Complete end-to-end solutions from benchtop molecular biology to peer-reviewed publication.',
   keywords: ['scientific research', 'molecular biology', 'bioinformatics', 'academic writing', 'sequencing analysis', 'dissertation support', 'grant writing', 'publication support'],
   authors: [{ name: 'SciX Solutions' }],
   creator: 'SciX Solutions',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'SciX Solutions',
     title: 'SciX Solutions | Precision EveryTime',
-    description: 'Where Science Meets Clarity — Integrated Wet-to-Dry Lab Research & Scientific Publishing',
+    description: 'Where Science Meets Clarity , Integrated Wet-to-Dry Lab Research & Scientific Publishing',
     images: [
       {
         url: '/og-image.svg',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'SciX Solutions | Precision EveryTime',
-    description: 'Where Science Meets Clarity — Integrated Wet-to-Dry Lab Research & Scientific Publishing',
+    description: 'Where Science Meets Clarity , Integrated Wet-to-Dry Lab Research & Scientific Publishing',
     images: ['/og-image.svg'],
   },
 }

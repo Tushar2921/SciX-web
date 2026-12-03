@@ -83,15 +83,6 @@ export function CTA() {
                   </span>
                 </Button>
               </Link>
-                <Link href="/book-demo">
-                <Button
-                  size="xl"
-                  variant="outline"
-                  className="w-full border-white/20 bg-transparent text-white hover:border-stone-300/40 hover:bg-white/[0.05] hover:text-stone-200"
-                >
-                  Book a Demo
-                </Button>
-              </Link>
             </div>
           </div>
         </Reveal>
