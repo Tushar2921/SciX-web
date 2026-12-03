@@ -28,12 +28,6 @@
       "label": "SciX: Apply database schema",
       "type": "npm",
       "script": "db:push",
-      "options": {
-        "env": {
-          "DATABASE_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public",
-          "DIRECT_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public"
-        }
-      },
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
@@ -41,12 +35,6 @@
       "label": "SciX: Seed initial admin and availability",
       "type": "npm",
       "script": "db:seed",
-      "options": {
-        "env": {
-          "DATABASE_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public",
-          "DIRECT_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public"
-        }
-      },
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     },
@@ -54,12 +42,6 @@
       "label": "SciX: Open Prisma Studio",
       "type": "npm",
       "script": "db:studio",
-      "options": {
-        "env": {
-          "DATABASE_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public",
-          "DIRECT_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public"
-        }
-      },
       "problemMatcher": [],
       "presentation": { "reveal": "always", "panel": "dedicated" }
     }
