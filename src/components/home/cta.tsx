@@ -1,82 +1,100 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, Mail, Calendar, Shield } from 'lucide-react'
+import { ArrowRight, Calendar, Mail, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Reveal } from '@/components/ui/reveal'
 
 export function CTA() {
   return (
-    <section id="contact" className="py-20 sm:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-700 to-primary-900" />
-      <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10" />
+    <section
+      id="contact"
+      className="relative overflow-hidden bg-ink-950 py-24 text-white sm:py-28"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 grid-surface opacity-45 [mask-image:radial-gradient(ellipse_65%_65%_at_75%_40%,#000,transparent_75%)]" />
+        <div className="absolute -right-24 top-0 h-[28rem] w-[28rem] rounded-full bg-cyan-500/[0.12] blur-[120px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/35 to-transparent" />
+      </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-              Ready to Accelerate Your Research?
-            </h2>
-            <p className="text-primary-100 text-lg mb-8">
-              Connect with a SciX scientific consultant to scope your research requirements.
-              Virtual consultations available worldwide with strict confidentiality safeguards.
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
+        <Reveal>
+          <p className="section-label-dark">Start a conversation</p>
+          <h2 className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            Let&apos;s move your research from data to publication.
+          </h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
+            Tell us about your study, dataset, or manuscript timeline. Connect directly with a SciX
+            scientific consultant. We can discuss confidentiality requirements before you share project materials.
+          </p>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <Mail className="h-4 w-4 text-cyan-300" />
+              <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Email
+              </p>
+              <a
+                href="mailto:scixsolutions@gmail.com"
+                className="mt-1 block text-xs font-medium text-cyan-200 hover:underline"
+              >
+                scixsolutions@gmail.com
+              </a>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <Calendar className="h-4 w-4 text-cyan-300" />
+              <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Modality
+              </p>
+              <p className="mt-1 text-xs font-medium text-slate-200">Virtual Worldwide Sessions</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+              <ShieldCheck className="h-4 w-4 text-cyan-300" />
+              <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Safeguard
+              </p>
+              <p className="mt-1 text-xs font-medium text-slate-200">Confidentiality discussed up front</p>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal variant="right" delay={120}>
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-cyan-300/20 bg-ink-900/90 p-7 shadow-glow-cyan sm:p-9">
+            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-cyan-300">
+              Precision EveryTime
+            </p>
+            <h3 className="mt-3 text-2xl font-semibold text-white">
+              Initiate your scientific engagement
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">
+              Schedule a discovery consultation or send your project brief for a structured scope
+              and timeline estimate.
             </p>
 
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 text-primary-100">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-medium text-white">Email</p>
-                  <p className="text-sm">scixsolutions@gmail.com</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 text-primary-100">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
-                  <Calendar className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-medium text-white">Consultation Modality</p>
-                  <p className="text-sm">Virtual / Scheduled Client Meeting Sessions</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4 text-primary-100">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
-                  <Shield className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-medium text-white">Confidentiality</p>
-                  <p className="text-sm">Mutual NDA Available Prior to Data Review</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
-            <div className="text-center">
-              <h3 className="text-2xl font-bold text-white mb-2">Initiate Your Scientific Engagement</h3>
-              <p className="text-primary-200 mb-6">Book a consultation or submit an inquiry</p>
-
-              <div className="space-y-4">
-                <Link href="/book-demo">
-                  <Button size="lg" className="w-full gap-2 bg-primary-500 hover:bg-primary-400 text-white">
+            <div className="mt-7 flex flex-col gap-3">
+              <Link href="/book-demo">
+                <Button
+                  size="xl"
+                  className="group relative w-full overflow-hidden bg-cyan-400 text-ink-950 shadow-glow-cyan hover:bg-cyan-300"
+                >
+                  <span className="relative z-10 flex items-center gap-2 font-semibold">
                     Book a Consultation
-                    <ArrowRight className="h-5 w-5" />
-                  </Button>
-                </Link>
-                <Link href="/contact">
-                  <Button size="lg" variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
-                    Submit an Inquiry
-                  </Button>
-                </Link>
-              </div>
-
-              <p className="mt-6 text-sm text-primary-300">
-                All engagements begin with a confidential discovery call. Mutual NDA available upon request.
-              </p>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button
+                  size="xl"
+                  variant="outline"
+                  className="w-full border-white/20 bg-transparent text-white hover:border-cyan-300/40 hover:bg-white/[0.05] hover:text-cyan-200"
+                >
+                  Submit an Inquiry
+                </Button>
+              </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

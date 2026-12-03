@@ -1,72 +1,54 @@
-'use client'
-
-import { User, Stethoscope, Building2, FlaskConical, Rocket, GraduationCap } from 'lucide-react'
-import { Card } from '@/components/ui/card'
+import Image from 'next/image'
+import { ArrowUpRight, MapPin } from 'lucide-react'
+import { Reveal } from '@/components/ui/reveal'
 
 const partners = [
   {
-    icon: User,
-    title: 'Graduate Students & Scholars',
-    description: 'Full-time & part-time candidates needing experimental validation, bioinformatics pipelines, thesis chapters, and Scopus publications.',
-    color: 'bg-blue-100 text-blue-600',
+    name: 'JSS Academy of Higher Education & Research',
+    short: 'JSSAHER',
+    location: 'Mysuru, Karnataka',
+    logo: '/partners/jssaher-logo.png',
+    alt: 'JSS Academy of Higher Education & Research logo',
+    note: 'An academic partner in Mysuru',
   },
   {
-    icon: Stethoscope,
-    title: 'Medical Practitioners',
-    description: 'Clinicians needing time-efficient research documentation, clinical protocols, case reports, and manuscript development.',
-    color: 'bg-green-100 text-green-600',
-  },
-  {
-    icon: Building2,
-    title: 'University Professors',
-    description: 'Faculty requiring high-throughput computational analytics, grant structuring, and publication-ready drafting.',
-    color: 'bg-purple-100 text-purple-600',
-  },
-  {
-    icon: FlaskConical,
-    title: 'Testing Centers & Labs',
-    description: 'Centers requiring molecular assay validation, secondary genomic data analysis, pipeline automation, and SOPs.',
-    color: 'bg-orange-100 text-orange-600',
-  },
-  {
-    icon: Rocket,
-    title: 'Emerging Ventures & Startups',
-    description: 'Biotech ventures seeking outsourced R&D acceleration, proof-of-concept testing, white papers, and technical dossiers.',
-    color: 'bg-red-100 text-red-600',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Early-Career Researchers',
-    description: 'Scholars requiring foundational project mentorship, laboratory methodology guidance, dissertation writing, and formatting.',
-    color: 'bg-teal-100 text-teal-600',
+    name: 'Padmashree Institute of Management & Sciences',
+    short: 'Padmashree',
+    location: 'Bengaluru, Karnataka',
+    logo: '/partners/padmashree-logo.png',
+    alt: 'Padmashree Institute logo',
+    note: 'An academic partner in Bengaluru',
   },
 ]
 
 export function Partners() {
   return (
-    <section id="partners" className="py-20 sm:py-32 bg-secondary-50">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-secondary-900 mb-4">
-            Who We Partner With
-          </h2>
-          <p className="text-lg text-secondary-600">
-            Our expertise serves a diverse scientific community. Whether you're a student, clinician, professor, or entrepreneur,
-            we tailor our support to your specific research needs and career stage.
-          </p>
+    <section id="partners" className="relative overflow-hidden bg-[#f4f4ef] py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+          <Reveal>
+            <p className="section-label !text-[#53675a]">In good company</p>
+            <h2 className="mt-4 max-w-lg font-serif text-4xl font-normal leading-tight tracking-tight text-[#1b2922] sm:text-5xl">Research grows through collaboration.</h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="max-w-xl leading-7 text-[#59655e] lg:justify-self-end">We value the exchange of ideas, experience and perspective that makes research communities stronger. We are pleased to work alongside academic partners in Karnataka.</p>
+          </Reveal>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {partners.map((partner, index) => (
-            <Card key={index} className="border-secondary-200 hover:border-primary-300 hover:shadow-lg transition-all duration-300">
-              <div className="p-6">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${partner.color} mb-4`}>
-                  <partner.icon className="h-6 w-6" />
-                </div>
-                <h3 className="text-xl font-semibold text-secondary-900 mb-2">{partner.title}</h3>
-                <p className="text-secondary-600">{partner.description}</p>
+            <Reveal key={partner.short} as="article" delay={index * 100} className="partner-card group relative overflow-hidden rounded-[1.6rem] border border-[#dce0d8] bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#a6b69e] hover:shadow-[0_24px_65px_-45px_rgba(28,51,39,.38)] sm:p-8">
+              <div className="flex min-h-[145px] items-center justify-center rounded-2xl bg-[#f7f8f4] p-6 transition-colors duration-500 group-hover:bg-[#f1f4ec]">
+                <Image src={partner.logo} alt={partner.alt} width={420} height={234} className="max-h-24 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.04]" />
               </div>
-            </Card>
+              <div className="mt-6 flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#718274]">{partner.note}</p>
+                  <h3 className="mt-2 text-xl font-semibold leading-snug tracking-tight text-[#1b2922]">{partner.name}</h3>
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-[#6a746d]"><MapPin className="h-3.5 w-3.5"/>{partner.location}</p>
+                </div>
+                <ArrowUpRight className="mt-1 h-5 w-5 flex-none text-[#91a08e] transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

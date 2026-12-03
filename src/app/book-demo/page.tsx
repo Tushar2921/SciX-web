@@ -79,13 +79,20 @@ export default function BookDemoPage() {
   ]
 
   return (
-    <div className="min-h-screen pt-16">
-      <section className="py-20 bg-gradient-to-br from-primary-50 via-white to-accent-50">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold text-secondary-900 mb-4">Book a Consultation</h1>
-          <p className="text-lg text-secondary-600 max-w-3xl mx-auto">
-            Schedule a virtual meeting with our scientific consultants to discuss your research needs.
-            All consultations are confidential with mutual NDA available upon request.
+    <div className="min-h-screen">
+      <section className="relative overflow-hidden bg-ink-950 pb-20 pt-32 text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 grid-surface opacity-55 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_20%,#000,transparent_75%)]" />
+          <div className="absolute -left-24 top-0 h-80 w-80 rounded-full bg-cyan-500/15 blur-[120px]" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="section-label-dark">Virtual Scientific Discovery</p>
+          <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+            Book a <span className="text-gradient-cyan">Consultation</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+            Schedule a confidential virtual session with our wet-lab, bioinformatics, and
+            publishing consultants. Mutual NDA available upon request.
           </p>
         </div>
       </section>

@@ -1,123 +1,184 @@
-'use client'
-
-import { Shield, RefreshCw, FlaskConical, Layers, ChevronRight } from 'lucide-react'
-import { Card } from '@/components/ui/card'
+import {
+  CheckCircle2,
+  Compass,
+  FileText,
+  FlaskConical,
+  Layers,
+  MessageSquare,
+  RefreshCw,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react'
+import { Reveal } from '@/components/ui/reveal'
 
 const advantages = [
   {
-    icon: Shield,
-    title: 'Absolute Data Confidentiality',
-    description: 'Strict NDA protocols ensure your proprietary data, unpublished results, and intellectual property remain completely secure throughout our engagement.',
-    number: '01',
+    icon: ShieldCheck,
+    badge: 'Confidentiality',
+    title: 'Thoughtful data handling',
+    description:
+      'We can discuss confidentiality requirements before you share unpublished data and agree on a suitable handling process for your project.',
   },
   {
     icon: RefreshCw,
-    title: 'Transparent & Reproducible Methodologies',
-    description: 'Every analysis pipeline, experimental protocol, and computational workflow is fully documented and reproducible, enabling independent verification.',
-    number: '02',
+    badge: 'Reproducible',
+    title: 'Transparent & reproducible methods',
+    description:
+      'We document agreed workflows, analysis choices, and key settings so the work can be reviewed and understood.',
   },
   {
     icon: FlaskConical,
-    title: 'Authentic Research Integrity',
-    description: 'We adhere to the highest standards of scientific ethics — no data fabrication, selective reporting, or questionable research practices.',
-    number: '03',
+    badge: 'Research integrity',
+    title: 'Evidence-led interpretation',
+    description:
+      'We adhere strictly to research ethics — honest statistics, grounded biological interpretation, and zero selective reporting.',
   },
   {
     icon: Layers,
-    title: 'Multi-Stage Quality Review',
-    description: 'Each deliverable undergoes technical review, scientific validation, and editorial polishing before delivery, ensuring publication-ready quality.',
-    number: '04',
+    badge: 'Careful review',
+    title: 'Clear, considered deliverables',
+    description:
+      'We review agreed outputs for scientific consistency, statistical presentation, and clear communication before delivery.',
   },
 ]
 
-const engagementSteps = [
+const engagementPhases = [
   {
-    step: '01',
-    title: 'Technical Discovery & Scope Formulation',
-    description: 'Deep-dive consultation to understand your research goals, data landscape, and publication targets. We define clear milestones and success criteria.',
+    phase: 'Phase · Scope',
+    title: 'Discover',
+    icon: Compass,
+    description: 'Confidential discovery call to align on research goals, dataset readiness, and clear deliverables.',
   },
   {
-    step: '02',
-    title: 'Wet-Lab Protocol Execution & Assay Setup',
-    description: 'Rigorous experimental design with proper controls, optimized protocols, and quality checkpoints. Molecular biology and genetics assays performed to specification.',
+    phase: 'Phase · Architecture',
+    title: 'Design',
+    icon: Sparkles,
+    description: 'Jointly finalize experimental controls, computational parameters, milestones, and review checkpoints.',
   },
   {
-    step: '03',
-    title: 'Computational Ingestion & Bioinformatics Processing',
-    description: 'High-throughput data processing through containerized, reproducible pipelines. QC, alignment, differential expression, variant calling, and pathway analysis.',
+    phase: 'Phase · Execution',
+    title: 'Deliver',
+    icon: FlaskConical,
+    description: 'Execute molecular assays, NGS bioinformatics pipelines, or diagnostic validation cleanly to spec.',
   },
   {
-    step: '04',
-    title: 'Scientific Documentation, Interpretation & Synthesis',
-    description: 'Publication-grade figures, mechanism synthesis, manuscript drafting, and thesis chapter authoring. Every deliverable includes explanatory debriefing.',
+    phase: 'Phase · Synthesis',
+    title: 'Interpret',
+    icon: FileText,
+    description: 'Translate findings into biological context, vector figures, and clearly structured scientific drafts.',
   },
   {
-    step: '05',
-    title: 'Peer Validation, Revisions & Submission Defense',
-    description: 'Journal formatting, submission management, point-by-point reviewer responses, and mock defense preparation for thesis viva or journal rebuttal.',
+    phase: 'Phase · Defense',
+    title: 'Move forward',
+    icon: MessageSquare,
+    description: 'Support submission, point-by-point reviewer responses, and mock thesis viva preparation.',
   },
 ]
 
 export function Advantages() {
   return (
-    <section id="advantages" className="py-20 sm:py-32 bg-white">
+    <section
+      id="advantages"
+      className="relative overflow-hidden bg-white py-24 sm:py-32 dark:bg-ink-950"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl sm:text-4xl font-bold text-secondary-900 mb-4">
-            Key Advantages for SciX Partners
-          </h2>
-          <p className="text-lg text-secondary-600">
-            Four pillars that define our commitment to scientific excellence and client success.
-          </p>
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+          <Reveal>
+            <p className="section-label">The SciX standard</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-secondary-950 sm:text-[2.6rem] dark:text-white">
+              Rigorous science. Clear collaboration.
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="max-w-xl leading-7 text-secondary-600 lg:pb-1 dark:text-slate-300">
+              Built around the realities of laboratory benchwork, computational scrutiny, and peer
+              review — without unnecessary friction.
+            </p>
+          </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+        {/* Non-numbered Integrity Pillars */}
+        <div className="mt-14 grid gap-6 sm:grid-cols-2">
           {advantages.map((advantage, index) => (
-            <Card key={index} className="relative border-secondary-200 hover:border-primary-300 hover:shadow-lg transition-all duration-300 overflow-hidden">
-              <div className="absolute top-0 right-0 text-6xl font-bold text-primary-100 font-display">
-                {advantage.number}
+            <Reveal
+              key={advantage.title}
+              as="article"
+              delay={index * 80}
+              className="group card-hover relative overflow-hidden rounded-2xl border border-secondary-200 bg-secondary-50/45 p-7 hover:border-cyan-600/35 hover:bg-white hover:shadow-glow-soft dark:border-white/10 dark:bg-ink-900/75 dark:hover:border-cyan-400/35"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <span className="icon-tile-light h-11 w-11 transition-transform duration-500 group-hover:-translate-y-0.5">
+                  <advantage.icon className="h-5 w-5" />
+                </span>
+                <span className="chip">{advantage.badge}</span>
               </div>
-              <div className="p-6 relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-100 text-primary-600 mb-4">
-                  <advantage.icon className="h-6 w-6" />
-                </div>
-                <h3 className="text-xl font-semibold text-secondary-900 mb-2">{advantage.title}</h3>
-                <p className="text-secondary-600">{advantage.description}</p>
-              </div>
-            </Card>
+
+              <h3 className="mt-6 text-xl font-semibold tracking-tight text-secondary-950 dark:text-white">
+                {advantage.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-6 text-secondary-600 dark:text-slate-300">
+                {advantage.description}
+              </p>
+            </Reveal>
           ))}
         </div>
 
-        <div className="border-t border-secondary-200 pt-16">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-secondary-900 mb-4">
-              End-to-End Engagement Lifecycle
-            </h2>
-            <p className="text-lg text-secondary-600">
-              A seamless five-phase process bridging wet lab, bioinformatics, and scientific writing —
-              designed to cut thesis and publication timelines by more than 50%.
-            </p>
-          </div>
+        {/* Non-numbered End-to-End Engagement Lifecycle */}
+        <Reveal delay={120} className="mt-20">
+          <div className="relative overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-ink-950 px-6 py-14 text-white sm:px-12 sm:py-16">
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute inset-0 grid-surface opacity-30" />
+              <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-500/15 blur-[100px]" />
+            </div>
 
-          <div className="relative">
-            <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-secondary-200" />
-            <div className="space-y-12">
-              {engagementSteps.map((step, index) => (
-                <div key={index} className="relative flex gap-6">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-lg z-10 border-4 border-white shadow-lg">
-                    {step.step}
-                  </div>
-                  <div className={`flex-1 ${index % 2 === 0 ? 'md:pl-20' : 'md:pr-20 md:ml-auto text-right'}`}>
-                    <div className="p-6 bg-secondary-50 rounded-xl border border-secondary-200">
-                      <h3 className="text-lg font-semibold text-secondary-900 mb-2">{step.title}</h3>
-                      <p className="text-secondary-600">{step.description}</p>
+            <div className="relative max-w-2xl">
+              <p className="section-label-dark">Engagement lifecycle</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                An end-to-end research cadence
+              </h2>
+              <p className="mt-4 max-w-xl leading-7 text-slate-300">
+                A transparent, milestone-driven rhythm from the first confidential briefing through
+                final publication or viva defense.
+              </p>
+            </div>
+
+            {/* Animated Signal Rail above the 5 non-numbered phase cards */}
+            <div className="relative mt-12">
+              <svg
+                aria-hidden
+                viewBox="0 0 1000 6"
+                preserveAspectRatio="none"
+                className="mb-6 hidden h-1.5 w-full md:block"
+              >
+                <line x1="20" y1="3" x2="980" y2="3" stroke="#155e75" strokeWidth="1.5" />
+                <line x1="20" y1="3" x2="980" y2="3" stroke="#22d3ee" strokeOpacity="0.45" strokeWidth="1.5" />
+              </svg>
+
+              <div className="grid gap-4 md:grid-cols-5">
+                {engagementPhases.map((item) => (
+                  <div
+                    key={item.title}
+                    className="group relative flex flex-col rounded-2xl border border-white/10 bg-ink-900/75 p-5 transition-all duration-300 hover:border-cyan-300/40 hover:bg-ink-900"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="icon-tile h-9 w-9">
+                        <item.icon className="h-4 w-4 text-cyan-300" />
+                      </span>
+                      <CheckCircle2 className="h-4 w-4 text-cyan-400/50 transition-colors group-hover:text-cyan-300" />
                     </div>
+                    <p className="mt-5 font-mono text-[0.6rem] uppercase tracking-[0.16em] text-cyan-300/80">
+                      {item.phase}
+                    </p>
+                    <h3 className="mt-1.5 text-lg font-semibold text-white transition-colors group-hover:text-cyan-200">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-5 text-slate-400">{item.description}</p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )
