@@ -141,9 +141,9 @@ function ServiceMicroVisual({ type }: { type: ServiceItem['visualType'] }) {
     case 'controls':
       return (
         <svg viewBox="0 0 96 36" className="h-8 w-24" fill="none" aria-hidden>
-          <rect x="8" y="20" width="12" height="12" rx="2" className="fill-cyan-500/30 transition-all duration-500 group-hover:fill-cyan-500/60" />
-          <rect x="26" y="12" width="12" height="20" rx="2" className="fill-cyan-500/55 transition-all duration-500 group-hover:-translate-y-1 group-hover:fill-cyan-400" />
-          <rect x="44" y="6" width="12" height="26" rx="2" className="fill-primary-600/80 transition-all duration-500 group-hover:fill-cyan-400" />
+          <rect x="8" y="20" width="12" height="12" rx="2" className="fill-stone-500/30 transition-all duration-500 group-hover:fill-stone-500/60" />
+          <rect x="26" y="12" width="12" height="20" rx="2" className="fill-stone-500/55 transition-all duration-500 group-hover:-translate-y-1 group-hover:fill-stone-400" />
+          <rect x="44" y="6" width="12" height="26" rx="2" className="fill-stone-600/80 transition-all duration-500 group-hover:fill-stone-400" />
           <path d="M68 18h20M78 10v16" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.4" strokeLinecap="round" />
         </svg>
       )
@@ -155,14 +155,14 @@ function ServiceMicroVisual({ type }: { type: ServiceItem['visualType'] }) {
             stroke="currentColor"
             strokeWidth="1.6"
             strokeLinecap="round"
-            className="text-primary-600/75 dark:text-cyan-300"
+            className="text-stone-600/75 dark:text-stone-300"
           />
           <path
             d="M8 10c14 18 26-18 40 0s26-18 40 0"
             stroke="currentColor"
             strokeWidth="1.4"
             strokeDasharray="3 3"
-            className="text-cyan-500/65 transition-all duration-700 group-hover:text-cyan-400"
+            className="text-stone-500/65 transition-all duration-700 group-hover:text-stone-400"
           />
           <line x1="28" y1="12" x2="28" y2="24" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
           <line x1="48" y1="12" x2="48" y2="24" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
@@ -178,39 +178,39 @@ function ServiceMicroVisual({ type }: { type: ServiceItem['visualType'] }) {
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="text-primary-600/80 dark:text-cyan-300"
+            className="text-stone-600/80 dark:text-stone-300"
           />
-          <circle cx="34" cy="6" r="2.5" className="fill-cyan-400" />
-          <circle cx="76" cy="10" r="2.2" className="fill-cyan-300" />
+          <circle cx="34" cy="6" r="2.5" className="fill-stone-400" />
+          <circle cx="76" cy="10" r="2.2" className="fill-stone-300" />
         </svg>
       )
     case 'pipeline':
       return (
         <svg viewBox="0 0 96 36" className="h-8 w-24" fill="none" aria-hidden>
           <path d="M16 18h64" stroke="currentColor" strokeOpacity="0.3" strokeWidth="1.4" strokeDasharray="6 5" />
-          <circle cx="16" cy="18" r="5" className="fill-cyan-500/25 stroke-primary-600 dark:stroke-cyan-300" strokeWidth="1.4" />
-          <circle cx="48" cy="18" r="5" className="fill-cyan-400/40 stroke-primary-600 dark:stroke-cyan-300" strokeWidth="1.4" />
-          <circle cx="80" cy="18" r="5" className="fill-cyan-500 stroke-primary-600 dark:stroke-cyan-200" strokeWidth="1.4" />
+          <circle cx="16" cy="18" r="5" className="fill-stone-500/25 stroke-stone-600 dark:stroke-stone-300" strokeWidth="1.4" />
+          <circle cx="48" cy="18" r="5" className="fill-stone-400/40 stroke-stone-600 dark:stroke-stone-300" strokeWidth="1.4" />
+          <circle cx="80" cy="18" r="5" className="fill-stone-500 stroke-stone-600 dark:stroke-stone-200" strokeWidth="1.4" />
         </svg>
       )
     case 'citation':
       return (
         <svg viewBox="0 0 96 36" className="h-8 w-24" fill="none" aria-hidden>
           <path d="M22 26L48 10l26 16M48 10v18" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.3" />
-          <circle cx="48" cy="10" r="4.5" className="fill-cyan-400" />
-          <circle cx="22" cy="26" r="3.5" className="fill-primary-600/70 dark:fill-cyan-300/70" />
-          <circle cx="74" cy="26" r="3.5" className="fill-primary-600/70 dark:fill-cyan-300/70" />
-          <circle cx="48" cy="28" r="3" className="fill-cyan-500/60" />
+          <circle cx="48" cy="10" r="4.5" className="fill-stone-400" />
+          <circle cx="22" cy="26" r="3.5" className="fill-stone-600/70 dark:fill-stone-300/70" />
+          <circle cx="74" cy="26" r="3.5" className="fill-stone-600/70 dark:fill-stone-300/70" />
+          <circle cx="48" cy="28" r="3" className="fill-stone-500/60" />
         </svg>
       )
     case 'manuscript':
       return (
         <svg viewBox="0 0 96 36" className="h-8 w-24" fill="none" aria-hidden>
-          <rect x="14" y="6" width="68" height="4" rx="2" className="fill-primary-600/75 dark:fill-cyan-300" />
-          <rect x="14" y="15" width="52" height="3.5" rx="1.75" className="fill-cyan-500/40" />
-          <rect x="14" y="23" width="62" height="3.5" rx="1.75" className="fill-cyan-500/25" />
-          <circle cx="78" cy="24" r="5" className="fill-cyan-400/25 stroke-cyan-500" strokeWidth="1.2" />
-          <path d="M76 24l1.5 1.5 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="text-primary-700 dark:text-cyan-200" />
+          <rect x="14" y="6" width="68" height="4" rx="2" className="fill-stone-600/75 dark:fill-stone-300" />
+          <rect x="14" y="15" width="52" height="3.5" rx="1.75" className="fill-stone-500/40" />
+          <rect x="14" y="23" width="62" height="3.5" rx="1.75" className="fill-stone-500/25" />
+          <circle cx="78" cy="24" r="5" className="fill-stone-400/25 stroke-stone-500" strokeWidth="1.2" />
+          <path d="M76 24l1.5 1.5 3-3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" className="text-stone-700 dark:text-stone-200" />
         </svg>
       )
     case 'roc':
@@ -222,16 +222,16 @@ function ServiceMicroVisual({ type }: { type: ServiceItem['visualType'] }) {
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
-            className="text-primary-600 dark:text-cyan-300"
+            className="text-stone-600 dark:text-stone-300"
           />
         </svg>
       )
     case 'milestone':
       return (
         <svg viewBox="0 0 96 36" className="h-8 w-24" fill="none" aria-hidden>
-          <rect x="10" y="7" width="38" height="5" rx="2.5" className="fill-primary-600/80 dark:fill-cyan-300" />
-          <rect x="28" y="16" width="44" height="5" rx="2.5" className="fill-cyan-500/60" />
-          <rect x="46" y="25" width="40" height="5" rx="2.5" className="fill-cyan-400/45" />
+          <rect x="10" y="7" width="38" height="5" rx="2.5" className="fill-stone-600/80 dark:fill-stone-300" />
+          <rect x="28" y="16" width="44" height="5" rx="2.5" className="fill-stone-500/60" />
+          <rect x="46" y="25" width="40" height="5" rx="2.5" className="fill-stone-400/45" />
         </svg>
       )
   }
@@ -251,7 +251,7 @@ export function Services() {
       className="relative overflow-hidden bg-white py-24 sm:py-32 dark:bg-ink-950"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-24 top-20 h-80 w-80 rounded-full bg-cyan-200/20 blur-[120px] dark:bg-cyan-500/[0.06]" />
+        <div className="absolute -left-24 top-20 h-80 w-80 rounded-full bg-stone-200/20 blur-[120px] dark:bg-stone-500/[0.06]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -284,7 +284,7 @@ export function Services() {
                   className={cn(
                     'rounded-xl px-3.5 py-2 text-xs font-semibold transition-all',
                     activeTrack === tab.id
-                      ? 'bg-white text-primary-800 shadow-sm ring-1 ring-cyan-600/15 dark:bg-cyan-400/15 dark:text-cyan-200 dark:ring-cyan-300/30'
+                      ? 'bg-white text-stone-800 shadow-sm ring-1 ring-stone-600/15 dark:bg-stone-400/15 dark:text-stone-200 dark:ring-stone-300/30'
                       : 'text-secondary-600 hover:text-secondary-900 dark:text-slate-400 dark:hover:text-white'
                   )}
                 >
@@ -302,11 +302,11 @@ export function Services() {
               as="article"
               id={service.id}
               delay={(index % 4) * 70}
-              className="group card-hover relative flex flex-col overflow-hidden rounded-[1.5rem] border border-secondary-200/90 bg-white p-6 hover:border-cyan-600/35 hover:shadow-glow-soft dark:border-white/10 dark:bg-ink-900/80 dark:hover:border-cyan-400/40"
+              className="group card-hover relative flex flex-col overflow-hidden rounded-[1.5rem] border border-secondary-200/90 bg-white p-6 hover:border-stone-600/35 hover:shadow-glow-soft dark:border-white/10 dark:bg-ink-900/80 dark:hover:border-stone-400/40"
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-stone-500/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               />
 
               {/* Non-numeric visual anchor: Domain icon + bespoke animated micro-diagram */}
@@ -317,8 +317,8 @@ export function Services() {
                 <ServiceMicroVisual type={service.visualType} />
               </div>
 
-              <span className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-cyan-600/15 bg-cyan-50/75 px-2.5 py-0.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-primary-800 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-300">
-                <span className="h-1 w-1 rounded-full bg-cyan-500" />
+              <span className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-stone-600/15 bg-stone-50/75 px-2.5 py-0.5 font-mono text-[0.62rem] font-medium uppercase tracking-[0.14em] text-stone-800 dark:border-stone-400/20 dark:bg-stone-400/10 dark:text-stone-300">
+                <span className="h-1 w-1 rounded-full bg-stone-500" />
                 {service.domainLabel}
               </span>
 
@@ -343,7 +343,7 @@ export function Services() {
 
               <Link
                 href="/book-demo"
-                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary-700 transition-colors hover:text-primary-600 dark:text-cyan-300 dark:hover:text-cyan-200"
+                className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-stone-700 transition-colors hover:text-stone-600 dark:text-stone-300 dark:hover:text-stone-200"
               >
                 Scope this vertical
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

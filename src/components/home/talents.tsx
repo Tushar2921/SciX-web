@@ -15,7 +15,7 @@ const talents = [
     discipline: 'Experimental & Molecular Biologists',
     badge: 'Wet-Lab Bench',
     description:
-      'Designs controlled protocols and executes molecular assays — DNA/RNA isolation, primer validation, PCR/qPCR profiling, and genotyping with verifiable repeatability.',
+      'Designs controlled protocols and executes molecular assays , DNA/RNA isolation, primer validation, PCR/qPCR profiling, and genotyping with verifiable repeatability.',
     icon: Dna,
     tags: ['Study Design', 'DNA / RNA Isolation', 'PCR & qPCR', 'Primer Design'],
   },
@@ -31,7 +31,7 @@ const talents = [
     discipline: 'Bioinformatics & Biostatistics Analysts',
     badge: 'Dry-Lab Modeling',
     description:
-      'Transforms complex biological cohorts into interpretable evidence — differential gene expression, variant annotation, pathway enrichment, and statistical power checks.',
+      'Transforms complex biological cohorts into interpretable evidence , differential gene expression, variant annotation, pathway enrichment, and statistical power checks.',
     icon: Microscope,
     tags: ['DGE Analysis', 'Variant Annotation', 'Pathway Enrichment', 'Biostatistics'],
   },
@@ -69,7 +69,7 @@ export function Talents() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 grid-surface-light opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_40%_20%,#000,transparent_72%)] dark:opacity-25" />
-        <div className="absolute -right-20 top-1/3 h-96 w-96 rounded-full bg-cyan-300/20 blur-[120px]" />
+        <div className="absolute -right-20 top-1/3 h-96 w-96 rounded-full bg-stone-300/20 blur-[120px]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -85,7 +85,7 @@ export function Talents() {
           <Reveal delay={120}>
             <p className="max-w-xl leading-7 text-secondary-600 lg:pb-2 dark:text-slate-300">
               Every SciX engagement is led directly by practising scientists across wet-lab
-              biology, sequencing analytics, and peer-reviewed communication — ensuring bench
+              biology, sequencing analytics, and peer-reviewed communication , ensuring bench
               protocols and published narratives reinforce one another.
             </p>
           </Reveal>
@@ -97,21 +97,21 @@ export function Talents() {
               key={talent.discipline}
               as="article"
               delay={(index % 3) * 90}
-              className="group card-hover relative flex flex-col overflow-hidden rounded-2xl border border-cyan-950/10 bg-white p-6 hover:border-cyan-600/35 hover:shadow-[0_30px_60px_-40px_rgba(8,51,68,0.55)] dark:border-white/10 dark:bg-ink-950/90 dark:hover:border-cyan-400/35"
+              className="group card-hover relative flex flex-col overflow-hidden rounded-2xl border border-stone-950/10 bg-white p-6 hover:border-stone-600/35 hover:shadow-[0_30px_60px_-40px_rgba(8,51,68,0.55)] dark:border-white/10 dark:bg-ink-950/90 dark:hover:border-stone-400/35"
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-500/55 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-stone-500/55 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
               />
 
               <div className="flex items-start justify-between gap-3">
-                <div className="rounded-[0.95rem] bg-gradient-to-br from-cyan-500/80 via-cyan-400/70 to-teal-500/70 p-[1.5px] transition-transform duration-500 group-hover:-translate-y-0.5">
+                <div className="rounded-[0.95rem] bg-gradient-to-br from-stone-500/80 via-stone-400/70 to-teal-500/70 p-[1.5px] transition-transform duration-500 group-hover:-translate-y-0.5">
                   <div className="flex h-11 w-11 items-center justify-center rounded-[0.9rem] bg-white dark:bg-ink-900">
-                    <talent.icon className="h-5 w-5 text-primary-800 dark:text-cyan-300" />
+                    <talent.icon className="h-5 w-5 text-stone-800 dark:text-stone-300" />
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-600/15 bg-cyan-50/75 px-2.5 py-1 font-mono text-[0.58rem] font-medium uppercase tracking-[0.14em] text-primary-800 dark:border-cyan-400/25 dark:bg-cyan-400/10 dark:text-cyan-300">
-                  <span className="h-1 w-1 rounded-full bg-cyan-500 transition-transform duration-300 group-hover:scale-150" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-600/15 bg-stone-50/75 px-2.5 py-1 font-mono text-[0.58rem] font-medium uppercase tracking-[0.14em] text-stone-800 dark:border-stone-400/25 dark:bg-stone-400/10 dark:text-stone-300">
+                  <span className="h-1 w-1 rounded-full bg-stone-500 transition-transform duration-300 group-hover:scale-150" />
                   {talent.badge}
                 </span>
               </div>
@@ -136,7 +136,7 @@ export function Talents() {
 
         {/* Animated Dual-Review Banner */}
         <Reveal delay={80} className="mt-10">
-          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-cyan-950/10 bg-white/85 px-6 py-5 shadow-sm lg:flex-row lg:items-center dark:border-cyan-400/20 dark:bg-ink-950/80">
+          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-stone-950/10 bg-white/85 px-6 py-5 shadow-sm lg:flex-row lg:items-center dark:border-stone-400/20 dark:bg-ink-950/80">
             <div className="flex items-start gap-3.5 sm:items-center">
               <span className="icon-tile-light h-10 w-10 flex-none">
                 <Award className="h-5 w-5" />
@@ -150,15 +150,15 @@ export function Talents() {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.13em]">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1.5 text-primary-800 ring-1 ring-inset ring-cyan-600/15 dark:bg-cyan-400/10 dark:text-cyan-200 dark:ring-cyan-400/25">
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-50 px-3 py-1.5 text-stone-800 ring-1 ring-inset ring-stone-600/15 dark:bg-stone-400/10 dark:text-stone-200 dark:ring-stone-400/25">
+                <span className="h-1.5 w-1.5 rounded-full bg-stone-500" />
                 Lead Specialist
               </span>
-              <span className="text-cyan-600 dark:text-cyan-400" aria-hidden>
+              <span className="text-stone-600 dark:text-stone-400" aria-hidden>
                 →
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-3 py-1.5 text-primary-800 ring-1 ring-inset ring-cyan-600/15 dark:bg-cyan-400/10 dark:text-cyan-200 dark:ring-cyan-400/25">
-                <CheckCircle2 className="h-3.5 w-3.5 text-cyan-600 dark:text-cyan-300" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-50 px-3 py-1.5 text-stone-800 ring-1 ring-inset ring-stone-600/15 dark:bg-stone-400/10 dark:text-stone-200 dark:ring-stone-400/25">
+                <CheckCircle2 className="h-3.5 w-3.5 text-stone-600 dark:text-stone-300" />
                 Peer-Verified Delivery
               </span>
             </div>

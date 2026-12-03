@@ -13,8 +13,8 @@ export function CTA() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 grid-surface opacity-45 [mask-image:radial-gradient(ellipse_65%_65%_at_75%_40%,#000,transparent_75%)]" />
-        <div className="absolute -right-24 top-0 h-[28rem] w-[28rem] rounded-full bg-cyan-500/[0.12] blur-[120px]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/35 to-transparent" />
+        <div className="absolute -right-24 top-0 h-[28rem] w-[28rem] rounded-full bg-stone-500/[0.12] blur-[120px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-stone-400/35 to-transparent" />
       </div>
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-8">
@@ -30,26 +30,26 @@ export function CTA() {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <Mail className="h-4 w-4 text-cyan-300" />
+              <Mail className="h-4 w-4 text-stone-300" />
               <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
                 Email
               </p>
               <a
                 href="mailto:scixsolutions@gmail.com"
-                className="mt-1 block text-xs font-medium text-cyan-200 hover:underline"
+                className="mt-1 block text-xs font-medium text-stone-200 hover:underline"
               >
                 scixsolutions@gmail.com
               </a>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <Calendar className="h-4 w-4 text-cyan-300" />
+              <Calendar className="h-4 w-4 text-stone-300" />
               <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
                 Modality
               </p>
               <p className="mt-1 text-xs font-medium text-slate-200">Virtual Worldwide Sessions</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-              <ShieldCheck className="h-4 w-4 text-cyan-300" />
+              <ShieldCheck className="h-4 w-4 text-stone-300" />
               <p className="mt-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
                 Safeguard
               </p>
@@ -59,8 +59,8 @@ export function CTA() {
         </Reveal>
 
         <Reveal variant="right" delay={120}>
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-cyan-300/20 bg-ink-900/90 p-7 shadow-glow-cyan sm:p-9">
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-cyan-300">
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-stone-300/20 bg-ink-900/90 p-7 shadow-glow-cyan sm:p-9">
+            <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-stone-300">
               Precision EveryTime
             </p>
             <h3 className="mt-3 text-2xl font-semibold text-white">
@@ -75,7 +75,7 @@ export function CTA() {
               <Link href="/book-demo">
                 <Button
                   size="xl"
-                  className="group relative w-full overflow-hidden bg-cyan-400 text-ink-950 shadow-glow-cyan hover:bg-cyan-300"
+                  className="group relative w-full overflow-hidden bg-stone-400 text-ink-950 shadow-glow-cyan hover:bg-stone-300"
                 >
                   <span className="relative z-10 flex items-center gap-2 font-semibold">
                     Book a Consultation
@@ -83,13 +83,13 @@ export function CTA() {
                   </span>
                 </Button>
               </Link>
-              <Link href="/contact">
+                <Link href="/book-demo">
                 <Button
                   size="xl"
                   variant="outline"
-                  className="w-full border-white/20 bg-transparent text-white hover:border-cyan-300/40 hover:bg-white/[0.05] hover:text-cyan-200"
+                  className="w-full border-white/20 bg-transparent text-white hover:border-stone-300/40 hover:bg-white/[0.05] hover:text-stone-200"
                 >
-                  Submit an Inquiry
+                  Book a Demo
                 </Button>
               </Link>
             </div>
