@@ -40,7 +40,10 @@ export const inquirySchema = z.object({
   turnstileToken: z.string().optional(),
 })
 
-export const publicInquirySchema = inquirySchema.extend({
+export const publicInquirySchema = z.object({
+  type: bookingSchema.shape.serviceType,
+  subject: inquirySchema.shape.subject,
+  message: inquirySchema.shape.message,
   contactName: z.string().min(2, 'Please enter your name').max(100),
   contactEmail: z.string().email('Please enter a valid email address').max(254),
 })

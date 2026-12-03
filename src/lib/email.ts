@@ -293,10 +293,21 @@ export function inquiryNotificationEmail({
 }) {
   userName = escapeHtml(userName)
   userEmail = escapeHtml(userEmail)
+  const serviceLabels: Record<string, string> = {
+    EXPERIMENTAL_DESIGN: 'Experimental Design & Protocol Setup',
+    MOLECULAR_BIOLOGY: 'Molecular Biology & Genetics Assays',
+    SEQUENCING_ANALYSIS: 'Sequencing Coordination & Analysis',
+    BIOINFORMATICS: 'Bioinformatics & Pipelines',
+    ACADEMIC_RESEARCH: 'Academic Research & Dissertation Support',
+    SCIENTIFIC_WRITING: 'Scientific Writing & Publication',
+    DIAGNOSTIC_OPTIMIZATION: 'Diagnostic Assay Optimization',
+    GRANT_STRUCTURING: 'Grant Technical Structuring',
+  }
+  const serviceLabel = escapeHtml(serviceLabels[type] || type)
   subject = escapeHtml(subject)
   message = escapeHtml(message)
   return {
-    subject: `New Inquiry: ${subject} (${type})`,
+    subject: `New Inquiry: ${subject} (${serviceLabel})`,
     html: `
       <!DOCTYPE html>
       <html>
@@ -319,7 +330,7 @@ export function inquiryNotificationEmail({
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Type</td>
-                  <td style="padding: 8px 0; color: #1e293b;">${type}</td>
+                  <td style="padding: 8px 0; color: #1e293b;">${serviceLabel}</td>
                 </tr>
                 <tr>
                   <td style="padding: 8px 0; font-weight: 600; color: #475569;">Subject</td>

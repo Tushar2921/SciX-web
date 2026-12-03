@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { publicInquirySchema, type PublicInquiryInput } from '@/lib/validations'
@@ -9,8 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Label } from '@/components/ui/label'
-import { Loader2, Send, User, Mail, Lock } from 'lucide-react'
-import { Turnstile } from '@/components/ui/turnstile'
+import { Send, Mail } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 interface PublicInquiryFormProps {
@@ -18,21 +17,18 @@ interface PublicInquiryFormProps {
 }
 
 const inquiryTypes = [
-  { value: 'GENERAL', label: 'General Inquiry' },
-  { value: 'DEMO_REQUEST', label: 'Demo Request' },
-  { value: 'PROJECT_UPDATE', label: 'Project/Work Update' },
-  { value: 'TECHNICAL_SUPPORT', label: 'Technical Support' },
-  { value: 'BILLING', label: 'Billing & Payments' },
-  { value: 'PARTNERSHIP', label: 'Partnership & Collaboration' },
+  { value: 'EXPERIMENTAL_DESIGN', label: 'Experimental Design & Protocol Setup' },
+  { value: 'MOLECULAR_BIOLOGY', label: 'Molecular Biology & Genetics Assays' },
+  { value: 'SEQUENCING_ANALYSIS', label: 'Sequencing Coordination & Analysis' },
+  { value: 'BIOINFORMATICS', label: 'Bioinformatics & Pipelines' },
+  { value: 'ACADEMIC_RESEARCH', label: 'Academic Research & Dissertation Support' },
+  { value: 'SCIENTIFIC_WRITING', label: 'Scientific Writing & Publication' },
+  { value: 'DIAGNOSTIC_OPTIMIZATION', label: 'Diagnostic Assay Optimization' },
+  { value: 'GRANT_STRUCTURING', label: 'Grant Technical Structuring' },
 ]
 
 export function PublicInquiryForm({ onSuccess }: PublicInquiryFormProps) {
   const [submitting, setSubmitting] = useState(false)
-  const [turnstileToken, setTurnstileToken] = useState('')
-
-  const handleTurnstileVerify = useCallback((token: string) => {
-    setTurnstileToken(token)
-  }, [])
 
   const {
     register,
@@ -42,7 +38,6 @@ export function PublicInquiryForm({ onSuccess }: PublicInquiryFormProps) {
   } = useForm<PublicInquiryInput>({
     resolver: zodResolver(publicInquirySchema),
     defaultValues: {
-      type: 'GENERAL',
     },
   })
 
@@ -52,7 +47,7 @@ export function PublicInquiryForm({ onSuccess }: PublicInquiryFormProps) {
       const res = await fetch('/api/public-inquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, turnstileToken }),
+        body: JSON.stringify(data),
       })
 
       const result = await res.json()
@@ -96,10 +91,10 @@ export function PublicInquiryForm({ onSuccess }: PublicInquiryFormProps) {
       </div>
 
       <div>
-        <Label htmlFor="type">Inquiry Type *</Label>
-        <Select onValueChange={(value) => setValue('type', value as any, { shouldValidate: true })}>
+        <Label htmlFor="type">Service *</Label>
+        <Select onValueChange={(value) => setValue('type', value as PublicInquiryInput['type'], { shouldValidate: true })}>
           <SelectTrigger id="type" error={!!errors.type}>
-            <SelectValue placeholder="Select inquiry type" />
+            <SelectValue placeholder="Select a SciX service" />
           </SelectTrigger>
           <SelectContent>
             {inquiryTypes.map((option) => (
@@ -138,15 +133,6 @@ export function PublicInquiryForm({ onSuccess }: PublicInquiryFormProps) {
         />
         {errors.message && <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>}
         <p className="mt-1 text-xs text-secondary-500">Minimum 20 characters, maximum 5000 characters</p>
-      </div>
-
-      <div>
-        <Label>Verification</Label>
-        <Turnstile
-          id="turnstile-container-public-inquiry"
-          onVerify={handleTurnstileVerify}
-        />
-        {errors.turnstileToken && <p className="mt-1 text-sm text-red-600">{errors.turnstileToken.message}</p>}
       </div>
 
       <Button type="submit" loading={submitting} className="w-full" size="lg">

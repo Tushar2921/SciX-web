@@ -27,24 +27,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { type, subject, message, turnstileToken, contactName, contactEmail } = validation.data
-
-    // Verify Turnstile token
-    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY
-    if (turnstileSecret) {
-      if (!turnstileToken) {
-        return NextResponse.json({ error: 'Please complete the verification.' }, { status: 400 })
-      }
-      const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ secret: turnstileSecret, response: turnstileToken }),
-      })
-      const verifyData = await verifyRes.json()
-      if (!verifyData.success) {
-        return NextResponse.json({ error: 'Verification failed. Please try again.' }, { status: 400 })
-      }
-    }
+    const { type, subject, message, contactName, contactEmail } = validation.data
 
     // For public inquiries, we create or find a user by email
     // In a real app, you might want to collect email in the form
