@@ -1,0 +1,67 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SciX: Start local PostgreSQL",
+      "type": "shell",
+      "command": "docker compose up -d db",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "SciX: Stop local PostgreSQL",
+      "type": "shell",
+      "command": "docker compose stop db",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "SciX: Start development server",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "SciX: Apply database schema",
+      "type": "npm",
+      "script": "db:push",
+      "options": {
+        "env": {
+          "DATABASE_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public",
+          "DIRECT_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "SciX: Seed initial admin and availability",
+      "type": "npm",
+      "script": "db:seed",
+      "options": {
+        "env": {
+          "DATABASE_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public",
+          "DIRECT_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "SciX: Open Prisma Studio",
+      "type": "npm",
+      "script": "db:studio",
+      "options": {
+        "env": {
+          "DATABASE_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public",
+          "DIRECT_URL": "postgresql://scix_dev:scix_local_dev_only@localhost:5432/scix_dev?schema=public"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}
