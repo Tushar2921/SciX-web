@@ -43,8 +43,9 @@ interface Pagination {
   pages: number
 }
 
-const statusOptions = ['', 'SUBMITTED', 'IN_REVIEW', 'SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'CLOSED']
-const typeOptions = ['', 'GENERAL', 'DEMO_REQUEST', 'PROJECT_UPDATE', 'TECHNICAL_SUPPORT', 'BILLING', 'PARTNERSHIP']
+const ALL_FILTER_VALUE = 'ALL'
+const statusOptions = ['SUBMITTED', 'IN_REVIEW', 'SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'CLOSED']
+const typeOptions = ['GENERAL', 'DEMO_REQUEST', 'PROJECT_UPDATE', 'TECHNICAL_SUPPORT', 'BILLING', 'PARTNERSHIP']
 
 export function AdminInquiryManagement() {
   const [inquiries, setInquiries] = useState<Inquiry[]>([])
@@ -192,23 +193,25 @@ export function AdminInquiryManagement() {
                 className="pl-10"
               />
             </div>
-            <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v); setPagination((p) => ({ ...p, page: 1 })) }}>
+            <Select value={statusFilter || ALL_FILTER_VALUE} onValueChange={(v) => { setStatusFilter(v === ALL_FILTER_VALUE ? '' : v); setPagination((p) => ({ ...p, page: 1 })) }}>
               <SelectTrigger>
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value={ALL_FILTER_VALUE}>All Statuses</SelectItem>
                 {statusOptions.map((status) => (
-                  <SelectItem key={status} value={status}>{status || 'All Statuses'}</SelectItem>
+                  <SelectItem key={status} value={status}>{status}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select value={typeFilter} onValueChange={(v) => { setTypeFilter(v); setPagination((p) => ({ ...p, page: 1 })) }}>
+            <Select value={typeFilter || ALL_FILTER_VALUE} onValueChange={(v) => { setTypeFilter(v === ALL_FILTER_VALUE ? '' : v); setPagination((p) => ({ ...p, page: 1 })) }}>
               <SelectTrigger>
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value={ALL_FILTER_VALUE}>All Types</SelectItem>
                 {typeOptions.map((type) => (
-                  <SelectItem key={type} value={type}>{type || 'All Types'}</SelectItem>
+                  <SelectItem key={type} value={type}>{type}</SelectItem>
                 ))}
               </SelectContent>
             </Select>

@@ -32,8 +32,9 @@ interface Pagination {
   pages: number
 }
 
-const statusOptions = ['', 'PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED']
-const serviceOptions = ['', 'EXPERIMENTAL_DESIGN', 'MOLECULAR_BIOLOGY', 'SEQUENCING_ANALYSIS', 'BIOINFORMATICS', 'ACADEMIC_RESEARCH', 'SCIENTIFIC_WRITING', 'DIAGNOSTIC_OPTIMIZATION', 'GRANT_STRUCTURING']
+const ALL_FILTER_VALUE = 'ALL'
+const statusOptions = ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED']
+const serviceOptions = ['EXPERIMENTAL_DESIGN', 'MOLECULAR_BIOLOGY', 'SEQUENCING_ANALYSIS', 'BIOINFORMATICS', 'ACADEMIC_RESEARCH', 'SCIENTIFIC_WRITING', 'DIAGNOSTIC_OPTIMIZATION', 'GRANT_STRUCTURING']
 
 export function AdminBookingManagement() {
   const [bookings, setBookings] = useState<Booking[]>([])
@@ -149,23 +150,25 @@ export function AdminBookingManagement() {
                 className="pl-10"
               />
             </div>
-            <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v); setPagination((p) => ({ ...p, page: 1 })) }}>
+            <Select value={statusFilter || ALL_FILTER_VALUE} onValueChange={(v) => { setStatusFilter(v === ALL_FILTER_VALUE ? '' : v); setPagination((p) => ({ ...p, page: 1 })) }}>
               <SelectTrigger>
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value={ALL_FILTER_VALUE}>All Statuses</SelectItem>
                 {statusOptions.map((status) => (
-                  <SelectItem key={status} value={status}>{status || 'All Statuses'}</SelectItem>
+                  <SelectItem key={status} value={status}>{status}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Select value={serviceFilter} onValueChange={(v) => { setServiceFilter(v); setPagination((p) => ({ ...p, page: 1 })) }}>
+            <Select value={serviceFilter || ALL_FILTER_VALUE} onValueChange={(v) => { setServiceFilter(v === ALL_FILTER_VALUE ? '' : v); setPagination((p) => ({ ...p, page: 1 })) }}>
               <SelectTrigger>
                 <SelectValue placeholder="All Services" />
               </SelectTrigger>
               <SelectContent>
+                <SelectItem value={ALL_FILTER_VALUE}>All Services</SelectItem>
                 {serviceOptions.map((service) => (
-                  <SelectItem key={service} value={service}>{serviceLabels[service] || 'All Services'}</SelectItem>
+                  <SelectItem key={service} value={service}>{serviceLabels[service]}</SelectItem>
                 ))}
               </SelectContent>
             </Select>

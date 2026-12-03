@@ -40,7 +40,7 @@ export function Turnstile({
       }
 
       const script = document.createElement('script')
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
       script.async = true
       script.defer = true
       script.onload = () => {
@@ -62,7 +62,7 @@ export function Turnstile({
       // Clear existing widget
       container.innerHTML = ''
 
-      widgetIdRef.current = window.turnstile.render(id, {
+      widgetIdRef.current = window.turnstile.render(`#${id}`, {
         sitekey: key,
         theme,
         size,
