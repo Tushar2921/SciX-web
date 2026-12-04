@@ -11,7 +11,8 @@
     "db:push": "node scripts/run-local-command.cjs prisma db push",
     "db:push:production": "node scripts/run-local-command.cjs prisma-production db push",
     "db:studio": "node scripts/run-local-command.cjs prisma studio",
-    "db:seed": "node scripts/run-local-command.cjs prisma db seed"
+    "db:seed": "node scripts/run-local-command.cjs prisma db seed",
+    "db:seed:production": "node scripts/run-local-command.cjs prisma-production db seed"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

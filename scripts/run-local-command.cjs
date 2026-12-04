@@ -66,8 +66,14 @@ if (tool === 'prisma-production') {
     }
 
     const key = trimmed.slice(0, separator).trim()
-    if (!['DATABASE_URL', 'DIRECT_URL'].includes(key)) {
-      console.error(`Only DATABASE_URL and DIRECT_URL are allowed in .env.production.db (line ${index + 1}).`)
+    const allowedProductionKeys = [
+      'DATABASE_URL',
+      'DIRECT_URL',
+      'INITIAL_ADMIN_EMAIL',
+      'INITIAL_ADMIN_PASSWORD',
+    ]
+    if (!allowedProductionKeys.includes(key)) {
+      console.error(`Unsupported setting in .env.production.db (line ${index + 1}).`)
       process.exit(1)
     }
 
@@ -89,6 +95,21 @@ if (tool === 'prisma-production') {
       process.exit(1)
     }
     process.env[key] = productionDatabaseEnv[key]
+  }
+
+  for (const key of ['INITIAL_ADMIN_EMAIL', 'INITIAL_ADMIN_PASSWORD']) {
+    if (productionDatabaseEnv[key]) process.env[key] = productionDatabaseEnv[key]
+  }
+
+  if (args[0] === 'db' && args[1] === 'seed') {
+    if (!productionDatabaseEnv.INITIAL_ADMIN_EMAIL || !productionDatabaseEnv.INITIAL_ADMIN_PASSWORD) {
+      console.error('.env.production.db also needs INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD before production seeding.')
+      process.exit(1)
+    }
+    if (productionDatabaseEnv.INITIAL_ADMIN_PASSWORD.length < 16) {
+      console.error('INITIAL_ADMIN_PASSWORD must be at least 16 characters.')
+      process.exit(1)
+    }
   }
 }
 
