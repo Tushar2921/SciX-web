@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { prisma } from '@/lib/prisma'
 import { authOptions } from '@/lib/auth'
+import { bookingStatusUpdateEmail, sendEmail } from '@/lib/email'
 
 export async function GET(request: NextRequest) {
   try {
@@ -95,11 +96,40 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid status' }, { status: 400 })
     }
 
+    const previousBooking = await prisma.booking.findUnique({ where: { id } })
+    if (!previousBooking) {
+      return NextResponse.json({ error: 'Booking not found' }, { status: 404 })
+    }
+
     const booking = await prisma.booking.update({
       where: { id },
       data: { status },
       include: { user: true },
     })
+
+    let notificationSent: boolean | null = null
+    if (
+      previousBooking.status !== status &&
+      (status === 'CONFIRMED' || status === 'CANCELLED')
+    ) {
+      const recipient = booking.contactEmail || booking.user.email
+      const statusEmail = bookingStatusUpdateEmail({
+        userName: booking.contactName || booking.user.name || 'Client',
+        serviceType: booking.serviceType,
+        date: booking.date.toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'UTC',
+        }),
+        timeSlot: booking.timeSlot,
+        bookingId: booking.id,
+        status,
+      })
+      const emailResult = await sendEmail({ to: recipient, ...statusEmail })
+      notificationSent = emailResult.success
+    }
 
     await prisma.auditLog.create({
       data: {
@@ -111,7 +141,7 @@ export async function PATCH(request: NextRequest) {
       },
     })
 
-    return NextResponse.json({ booking })
+    return NextResponse.json({ booking, notificationSent })
   } catch (error) {
     console.error('Admin update booking error:', error)
     return NextResponse.json({ error: 'Failed to update booking' }, { status: 500 })

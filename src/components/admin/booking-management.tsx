@@ -84,7 +84,14 @@ export function AdminBookingManagement() {
       })
 
       if (res.ok) {
-        toast.success('Booking status updated')
+        const result = await res.json()
+        if (result.notificationSent === true) {
+          toast.success('Booking status updated and email notification sent')
+        } else if (result.notificationSent === false) {
+          toast.error('Booking status updated, but the email notification failed')
+        } else {
+          toast.success('Booking status updated')
+        }
         fetchBookings()
       } else {
         toast.error('Failed to update status')

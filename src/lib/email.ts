@@ -229,6 +229,70 @@ export function bookingNotificationEmail({
   }
 }
 
+export function bookingStatusUpdateEmail({
+  userName,
+  serviceType,
+  date,
+  timeSlot,
+  bookingId,
+  status,
+}: {
+  userName: string
+  serviceType: string
+  date: string
+  timeSlot: string
+  bookingId: string
+  status: 'CONFIRMED' | 'CANCELLED'
+}) {
+  const serviceLabels: Record<string, string> = {
+    EXPERIMENTAL_DESIGN: 'Experimental Design & Protocol Setup',
+    MOLECULAR_BIOLOGY: 'Molecular Biology & Genetics Assays',
+    SEQUENCING_ANALYSIS: 'Sequencing Coordination & Analysis',
+    BIOINFORMATICS: 'Bioinformatics & Pipelines',
+    ACADEMIC_RESEARCH: 'Academic Research & Dissertation Support',
+    SCIENTIFIC_WRITING: 'Scientific Writing & Publication',
+    DIAGNOSTIC_OPTIMIZATION: 'Diagnostic Assay Optimization',
+    GRANT_STRUCTURING: 'Grant Technical Structuring',
+  }
+  const safeName = escapeHtml(userName)
+  const safeService = escapeHtml(serviceLabels[serviceType] || serviceType)
+  const safeDate = escapeHtml(date)
+  const safeTime = escapeHtml(timeSlot)
+  const safeBookingId = escapeHtml(bookingId)
+  const isConfirmed = status === 'CONFIRMED'
+  const statusLabel = isConfirmed ? 'confirmed' : 'cancelled'
+  const heading = isConfirmed ? 'Consultation Confirmed' : 'Consultation Cancelled'
+  const detail = isConfirmed
+    ? 'Your consultation request has been confirmed. We look forward to speaking with you.'
+    : 'Your consultation request has been cancelled. Please contact us if you have questions or would like to request another date.'
+
+  return {
+    subject: `${heading} | SciX Solutions`,
+    html: `
+      <!DOCTYPE html>
+      <html>
+        <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #1e293b; max-width: 600px; margin: 0 auto; padding: 20px;">
+          <div style="background: #0e7490; padding: 24px; color: white; border-radius: 10px 10px 0 0;">
+            <h1 style="margin: 0;">SciX Solutions</h1>
+          </div>
+          <div style="padding: 24px; border: 1px solid #e2e8f0; border-top: 0; border-radius: 0 0 10px 10px;">
+            <h2>${heading}</h2>
+            <p>Dear ${safeName},</p>
+            <p>${detail}</p>
+            <p><strong>Service:</strong> ${safeService}<br>
+              <strong>Date:</strong> ${safeDate}<br>
+              <strong>Time:</strong> ${safeTime}<br>
+              <strong>Booking ID:</strong> ${safeBookingId}<br>
+              <strong>Status:</strong> ${statusLabel}</p>
+            <p>If you need help, contact <a href="mailto:scixsolutions@gmail.com">scixsolutions@gmail.com</a>.</p>
+          </div>
+        </body>
+      </html>
+    `,
+    text: `${heading}\n\nDear ${userName},\n\n${detail}\n\nService: ${serviceLabels[serviceType] || serviceType}\nDate: ${date}\nTime: ${timeSlot}\nBooking ID: ${bookingId}\nStatus: ${statusLabel}\n\nContact scixsolutions@gmail.com for help.`,
+  }
+}
+
 export function inquiryConfirmationEmail({
   userName,
   subject,
