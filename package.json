@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/run-local-command.cjs next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
-    "db:push": "prisma db push",
-    "db:studio": "prisma studio",
-    "db:seed": "prisma db seed"
+    "db:push": "node scripts/run-local-command.cjs prisma db push",
+    "db:studio": "node scripts/run-local-command.cjs prisma studio",
+    "db:seed": "node scripts/run-local-command.cjs prisma db seed"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
