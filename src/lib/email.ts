@@ -1,7 +1,11 @@
 import nodemailer from 'nodemailer'
 
-const resendApiKey = process.env.RESEND_API_KEY
-const emailFrom = process.env.EMAIL_FROM || 'noreply@scixsolutions.com'
+const emailProvider = process.env.EMAIL_PROVIDER || 'resend'
+const emailFrom = process.env.EMAIL_FROM || (
+  emailProvider === 'gmail'
+    ? process.env.GMAIL_USER
+    : 'noreply@scixsolutions.com'
+)
 
 export function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => ({
@@ -16,7 +20,27 @@ export function escapeHtml(value: string) {
 let transporter: nodemailer.Transporter | null = null
 
 function getTransporter() {
-  if (!transporter && resendApiKey) {
+  if (transporter) return transporter
+
+  if (emailProvider === 'gmail') {
+    const gmailUser = process.env.GMAIL_USER
+    const gmailAppPassword = process.env.GMAIL_APP_PASSWORD
+    if (!gmailUser || !gmailAppPassword) return null
+
+    transporter = nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: {
+        user: gmailUser,
+        pass: gmailAppPassword.replace(/\s/g, ''),
+      },
+    })
+    return transporter
+  }
+
+  const resendApiKey = process.env.RESEND_API_KEY
+  if (resendApiKey) {
     transporter = nodemailer.createTransport({
       host: 'smtp.resend.com',
       port: 465,
