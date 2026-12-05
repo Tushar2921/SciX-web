@@ -19,7 +19,6 @@ export function Footer() {
     company: [
       { label: 'About Us', href: '/about' },
       { label: 'Our Talents', href: '/#talents' },
-      { label: 'Current Partners', href: '/#partners' },
       { label: 'Research Process', href: '/#process' },
       { label: 'Book a Consultation', href: '/book-demo' },
     ],
@@ -111,9 +110,6 @@ export function Footer() {
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <p className="text-sm text-slate-500">
               © {currentYear} SciX Solutions. All rights reserved.
-            </p>
-            <p className="text-xs text-slate-500">
-              JSSAHER Mysuru &amp; Padmashree Institute Bengaluru · Academic &amp; Research Collaborations
             </p>
           </div>
         </div>

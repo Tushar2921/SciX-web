@@ -4,7 +4,6 @@ import { ArrowRight } from 'lucide-react'
 import { Capabilities } from '@/components/home/capabilities'
 import { Services } from '@/components/home/services'
 import { Workflow } from '@/components/home/workflow'
-import { Partners } from '@/components/home/partners'
 import { Advantages } from '@/components/home/advantages'
 import { CTA } from '@/components/home/cta'
 import { Button } from '@/components/ui/button'
@@ -56,7 +55,6 @@ export default function ServicesPage() {
       <Capabilities />
       <Services />
       <Workflow />
-      <Partners />
       <Advantages />
       <CTA />
     </>

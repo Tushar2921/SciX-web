@@ -16,7 +16,6 @@ export function Header() {
   const navItems = [
     { href: '/', label: 'Home' },
     { href: '/services', label: 'Services' },
-    { href: '/#partners', label: 'Partners' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
   ]

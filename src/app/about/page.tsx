@@ -1,7 +1,6 @@
 import { Metadata } from 'next'
 import { Lock, RefreshCw, ShieldCheck, Sparkles } from 'lucide-react'
 import { Talents } from '@/components/home/talents'
-import { Partners } from '@/components/home/partners'
 import { Advantages } from '@/components/home/advantages'
 import { CTA } from '@/components/home/cta'
 import { Reveal } from '@/components/ui/reveal'
@@ -124,7 +123,6 @@ export default function AboutPage() {
       </section>
 
       <Talents />
-      <Partners />
       <Advantages />
       <CTA />
     </>

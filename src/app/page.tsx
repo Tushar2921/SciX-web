@@ -4,7 +4,6 @@ import { Capabilities } from '@/components/home/capabilities'
 import { Services } from '@/components/home/services'
 import { Workflow } from '@/components/home/workflow'
 import { Talents } from '@/components/home/talents'
-import { Partners } from '@/components/home/partners'
 import { Advantages } from '@/components/home/advantages'
 import { CTA } from '@/components/home/cta'
 
@@ -17,7 +16,6 @@ export default function HomePage() {
       <Services />
       <Workflow />
       <Talents />
-      <Partners />
       <Advantages />
       <CTA />
     </>
